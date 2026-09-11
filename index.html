@@ -3,287 +3,383 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Brad Sutton — Cybersecurity & Creative</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=JetBrains+Mono:wght@300;400;600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<title>Brad Sutton | Cybersecurity &amp; Creative</title>
+<meta name="description" content="Brad Sutton, a second-year cybersecurity student, DND networking co-op, and co-founder of Atlantean Technologies, with ten years in animation and film."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+
 :root{
-  --bg:#0a0c10;--surface:#0f1117;--surface2:#161b24;
-  --border:#1e2533;--accent:#00d4aa;--accent2:#ff6b35;--accent3:#7b6ef6;
-  --text:#e8eaf0;--muted:#6b7591;--dim:#3a4159;
+  --paper:#F4F1F5;
+  --panel:#ECE6F1;
+  --ink:#211A2B;
+  --ink-2:#4C4359;
+  --ink-3:#7C7388;
+  --line:#DDD5E4;
+  --violet:#5B2EB8;
+  --violet-br:#8A54E0;
+  --magenta:#B24AA8;
+  --cosmos:#150E2B;
+  --cosmos-2:#0C0820;
+  --star:#E9E1F6;
+  --maxw:1080px;
 }
+
 html{scroll-behavior:smooth;}
-body{background:var(--bg);color:var(--text);font-family:'Outfit',sans-serif;line-height:1.6;overflow-x:hidden;cursor:none;}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'Hanken Grotesk',system-ui,sans-serif;
+  font-size:1.02rem;
+  line-height:1.72;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
 
-/* ── Cursor ── */
-#cur{position:fixed;width:10px;height:10px;background:var(--accent);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);opacity:0;transition:opacity 0.3s,transform 0.15s,background 0.2s;}
-#cur-ring{position:fixed;width:36px;height:36px;border:1px solid var(--accent);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);opacity:0;transition:opacity 0.3s,transform 0.4s,border-color 0.2s;}
-#cur.on{opacity:1;}
-#cur-ring.on{opacity:0.5;}
-#cur.hov{transform:translate(-50%,-50%) scale(2.5);background:var(--accent2);}
-#cur-ring.hov{transform:translate(-50%,-50%) scale(1.5);border-color:var(--accent2);opacity:0.7;}
+/* paper grain */
+body::after{
+  content:'';position:fixed;inset:0;z-index:1;pointer-events:none;opacity:0.5;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.05'/%3E%3C/svg%3E");
+}
 
-/* ── Noise ── */
-body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:1000;opacity:0.4;}
+::selection{background:rgba(138,84,224,0.22);}
+
+a{color:inherit;text-decoration:none;}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 2rem;}
 
 /* ── Nav ── */
-nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.25rem 3rem;display:flex;align-items:center;justify-content:space-between;backdrop-filter:blur(20px);background:rgba(10,12,16,0.7);border-bottom:1px solid rgba(255,255,255,0.04);}
-.nav-logo{font-family:'JetBrains Mono',monospace;font-size:0.85rem;color:var(--accent);letter-spacing:0.05em;}
-.nav-logo span{color:var(--muted);}
-nav ul{list-style:none;display:flex;gap:2.5rem;}
-nav a{color:var(--muted);text-decoration:none;font-size:0.85rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;transition:color 0.2s;position:relative;}
-nav a::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:1px;background:var(--accent);transition:width 0.3s;}
-nav a:hover{color:var(--text);}
-nav a:hover::after{width:100%;}
+nav{
+  position:sticky;top:0;z-index:50;
+  background:rgba(244,241,245,0.82);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.nav-in{max-width:var(--maxw);margin:0 auto;padding:0.95rem 2rem;display:flex;align-items:center;justify-content:space-between;}
+.brand{font-family:'Fraunces',serif;font-weight:600;font-size:1.28rem;letter-spacing:-0.01em;}
+.brand b{color:var(--violet);font-weight:600;}
+.nav-links{display:flex;gap:2rem;align-items:center;}
+.nav-links a{font-size:0.94rem;color:var(--ink-2);font-weight:500;position:relative;padding:0.2rem 0;transition:color .2s;}
+.nav-links a::after{content:'';position:absolute;left:0;bottom:-2px;height:2px;width:0;background:var(--violet);transition:width .25s;}
+.nav-links a:hover{color:var(--ink);}
+.nav-links a:hover::after{width:100%;}
+.nav-links a.on{color:var(--violet);}
+.nav-links a.on::after{width:100%;}
+.menu-btn{display:none;background:none;border:1px solid var(--line);border-radius:8px;padding:0.4rem 0.7rem;color:var(--ink);font-size:0.9rem;font-weight:500;cursor:pointer;font-family:inherit;}
 
 /* ── Hero ── */
-.hero{min-height:100vh;display:flex;align-items:center;padding:8rem 3rem 4rem;position:relative;overflow:hidden;}
-.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(0,212,170,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,170,0.04) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black 30%,transparent 100%);}
-.glow1{position:absolute;width:800px;height:800px;border-radius:50%;background:radial-gradient(circle,rgba(0,212,170,0.06) 0%,transparent 70%);top:-200px;right:-200px;pointer-events:none;transition:transform 0.1s;}
-.glow2{position:absolute;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(123,110,246,0.06) 0%,transparent 70%);bottom:-100px;left:10%;pointer-events:none;transition:transform 0.1s;}
-.hero-content{max-width:1100px;margin:0 auto;width:100%;position:relative;z-index:2;}
-.eyebrow{font-family:'JetBrains Mono',monospace;font-size:0.8rem;color:var(--accent);letter-spacing:0.2em;text-transform:uppercase;margin-bottom:1.5rem;opacity:0;animation:fadeUp 0.8s 0.2s forwards;}
-.eyebrow::before{content:'// ';color:var(--dim);}
-h1.hero-name{font-family:'DM Serif Display',serif;font-size:clamp(4rem,9vw,9rem);line-height:0.95;letter-spacing:-0.02em;margin-bottom:0.5rem;opacity:0;animation:fadeUp 0.8s 0.35s forwards;}
-h1.hero-name em{font-style:italic;color:var(--accent);}
-.hero-tag{font-family:'DM Serif Display',serif;font-size:clamp(1.2rem,3vw,2.2rem);color:var(--muted);font-style:italic;margin-bottom:2.5rem;opacity:0;animation:fadeUp 0.8s 0.5s forwards;}
-.hero-desc{max-width:600px;font-size:1.05rem;color:#8899bb;line-height:1.8;margin-bottom:3rem;opacity:0;animation:fadeUp 0.8s 0.65s forwards;}
-.hero-ctas{display:flex;gap:1rem;flex-wrap:wrap;opacity:0;animation:fadeUp 0.8s 0.8s forwards;}
-.btn-p{padding:0.85rem 2rem;background:var(--accent);color:#000;font-weight:600;font-size:0.9rem;border:none;letter-spacing:0.05em;text-decoration:none;display:inline-flex;align-items:center;gap:0.5rem;transition:transform 0.2s,box-shadow 0.2s;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px));}
-.btn-p:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(0,212,170,0.3);}
-.btn-s{padding:0.85rem 2rem;background:transparent;color:var(--text);font-weight:500;font-size:0.9rem;border:1px solid var(--border);letter-spacing:0.05em;text-decoration:none;display:inline-flex;align-items:center;gap:0.5rem;transition:border-color 0.2s,color 0.2s;}
-.btn-s:hover{border-color:var(--accent);color:var(--accent);}
-.scroll-hint{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:0.5rem;opacity:0;animation:fadeIn 1s 1.5s forwards;}
-.scroll-hint span{font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:var(--dim);letter-spacing:0.15em;text-transform:uppercase;}
-.scroll-line{width:1px;height:60px;background:linear-gradient(to bottom,var(--accent),transparent);animation:scrollP 2s ease-in-out infinite;}
+.hero{position:relative;padding:8rem 0 6.5rem;overflow:hidden;}
+.hero .wrap{position:relative;z-index:3;}
+.bloom{position:absolute;z-index:1;border-radius:50%;filter:blur(60px);pointer-events:none;}
+.bloom-a{width:640px;height:640px;top:-160px;right:-120px;
+  background:radial-gradient(circle at 40% 40%,rgba(138,84,224,0.42),rgba(178,74,168,0.20) 45%,transparent 70%);
+  animation:drift1 34s ease-in-out infinite;}
+.bloom-b{width:420px;height:420px;bottom:-140px;left:-80px;
+  background:radial-gradient(circle,rgba(91,46,184,0.24),transparent 68%);
+  animation:drift2 40s ease-in-out infinite;}
+.hero-stars{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0.7;}
 
-/* ── Sections ── */
-section{padding:7rem 3rem;}
-.section-inner{max-width:1100px;margin:0 auto;}
-.sec-label{font-family:'JetBrains Mono',monospace;font-size:0.75rem;color:var(--accent);letter-spacing:0.25em;text-transform:uppercase;margin-bottom:1rem;opacity:0;transform:translateY(20px);transition:opacity 0.6s,transform 0.6s;}
-.sec-label::before{content:'[ ';color:var(--dim);}
-.sec-label::after{content:' ]';color:var(--dim);}
-h2.sec-title{font-family:'DM Serif Display',serif;font-size:clamp(2.5rem,5vw,4rem);line-height:1.1;letter-spacing:-0.02em;margin-bottom:4rem;opacity:0;transform:translateY(20px);transition:opacity 0.6s 0.1s,transform 0.6s 0.1s;}
-section.reveal .sec-label,section.reveal h2.sec-title{opacity:1;transform:none;}
+.kicker{display:inline-flex;align-items:center;gap:0.55rem;font-size:0.9rem;color:var(--ink-2);font-weight:500;margin-bottom:1.6rem;}
+.kicker .dot{width:7px;height:7px;border-radius:50%;background:var(--violet-br);box-shadow:0 0 0 4px rgba(138,84,224,0.16);}
+h1{font-family:'Fraunces',serif;font-weight:500;font-variation-settings:'opsz' 144;
+  font-size:clamp(3.4rem,8.2vw,7rem);line-height:0.98;letter-spacing:-0.025em;margin-bottom:1.5rem;}
+h1 .two{display:block;color:var(--violet);font-style:italic;font-weight:400;}
+.lede{font-size:clamp(1.1rem,2vw,1.32rem);line-height:1.6;color:var(--ink-2);max-width:38ch;margin-bottom:2.4rem;font-weight:400;}
+.hero-ctas{display:flex;gap:0.9rem;flex-wrap:wrap;}
+.btn{display:inline-flex;align-items:center;font-weight:600;font-size:0.96rem;padding:0.8rem 1.5rem;border-radius:999px;transition:transform .18s,box-shadow .2s,background .2s,border-color .2s;}
+.btn-1{background:var(--violet);color:#fff;box-shadow:0 8px 22px rgba(91,46,184,0.28);}
+.btn-1:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(91,46,184,0.36);}
+.btn-2{background:transparent;color:var(--ink);border:1.5px solid var(--line);}
+.btn-2:hover{border-color:var(--violet);color:var(--violet);}
+
+/* ── Section frame ── */
+section{position:relative;z-index:2;}
+.block{padding:6rem 0;}
+.eyebrow{font-family:'Fraunces',serif;font-style:italic;font-size:1.15rem;color:var(--violet);margin-bottom:0.6rem;}
+h2{font-family:'Fraunces',serif;font-weight:500;font-size:clamp(2.1rem,4.4vw,3.2rem);line-height:1.05;letter-spacing:-0.02em;margin-bottom:2.6rem;}
 
 /* ── About ── */
-#about{background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
-.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;}
-.about-text p{color:#8899bb;font-size:1.05rem;line-height:1.9;margin-bottom:1.5rem;}
-.about-text strong{color:var(--accent);font-weight:500;}
-.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border);margin-bottom:2rem;}
-.stat{background:var(--surface2);padding:1.5rem;}
-.stat-n{font-family:'DM Serif Display',serif;font-size:2.5rem;color:var(--accent);display:block;line-height:1;margin-bottom:0.25rem;}
-.stat-l{font-size:0.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;}
-.skill-tags{display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:2rem;}
-.tag{padding:0.3rem 0.8rem;border:1px solid var(--border);font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:var(--muted);letter-spacing:0.05em;transition:border-color 0.2s,color 0.2s;}
-.tag:hover,.tag.a{border-color:var(--accent);color:var(--accent);}
-.tag.p{border-color:var(--accent3);color:var(--accent3);}
-.term-box{background:var(--surface2);border:1px solid var(--border);padding:1.5rem;}
-.term-prompt{font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:var(--muted);margin-bottom:0.75rem;letter-spacing:0.08em;}
-.term-body{font-family:'JetBrains Mono',monospace;font-size:0.78rem;color:var(--accent);line-height:1.9;}
-.tcur{display:inline-block;width:2px;height:1em;background:var(--accent);margin-left:3px;animation:blink 1s infinite;vertical-align:text-bottom;}
+#about{background:linear-gradient(180deg,transparent,rgba(236,230,241,0.5) 50%,transparent);}
+.about-grid{display:grid;grid-template-columns:1.15fr 0.85fr;gap:4rem;align-items:start;}
+.about-body p{color:var(--ink-2);margin-bottom:1.15rem;max-width:56ch;}
+.about-body strong{color:var(--ink);font-weight:600;}
+.about-body em{font-family:'Fraunces',serif;font-style:italic;color:var(--violet);font-weight:500;}
+.facts{border-top:2px solid var(--ink);padding-top:1.4rem;}
+.fact{display:flex;justify-content:space-between;gap:1rem;padding:0.85rem 0;border-bottom:1px solid var(--line);}
+.fact:last-child{border-bottom:none;}
+.fact .l{color:var(--ink-3);font-size:0.9rem;}
+.fact .v{font-weight:600;text-align:right;}
+.chips{display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:1.8rem;}
+.chip{font-size:0.82rem;font-weight:500;color:var(--ink-2);background:rgba(138,84,224,0.08);border:1px solid rgba(138,84,224,0.16);padding:0.32rem 0.75rem;border-radius:999px;}
 
-/* ── Projects ── */
-.proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border);}
-.pc{background:var(--surface);padding:2.5rem;position:relative;overflow:hidden;transition:background 0.3s;text-decoration:none;color:inherit;display:block;}
-.pc:hover{background:var(--surface2);}
-.pc::before{content:'';position:absolute;top:0;left:0;width:3px;height:0;background:var(--accent);transition:height 0.4s;}
-.pc:hover::before{height:100%;}
-.pc.o::before{background:var(--accent2);}
-.pc.p::before{background:var(--accent3);}
-.pc:hover .pa{color:var(--accent);transform:translate(4px,-4px);}
-.pc.o:hover .pa{color:var(--accent2);}
-.pc.p:hover .pa{color:var(--accent3);}
-/* Staggered entry animations — always fire, no observer needed */
-.proj-grid .pc:nth-child(1){animation:cardIn 0.5s 0.1s both;}
-.proj-grid .pc:nth-child(2){animation:cardIn 0.5s 0.2s both;}
-.proj-grid .pc:nth-child(3){animation:cardIn 0.5s 0.3s both;}
-.proj-grid .pc:nth-child(4){animation:cardIn 0.5s 0.4s both;}
-.proj-grid .pc:nth-child(5){animation:cardIn 0.5s 0.5s both;}
-.pn{font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--dim);letter-spacing:0.1em;margin-bottom:1.5rem;}
-.ps{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:0.65rem;letter-spacing:0.1em;padding:0.2rem 0.6rem;border:1px solid var(--accent);color:var(--accent);margin-bottom:1rem;}
-.ps.act{border-color:var(--accent2);color:var(--accent2);}
-.ps.art{border-color:var(--accent3);color:var(--accent3);}
-h3.pt{font-family:'DM Serif Display',serif;font-size:1.6rem;line-height:1.2;margin-bottom:1rem;color:var(--text);}
-.pd{font-size:0.9rem;color:var(--muted);line-height:1.7;margin-bottom:1.5rem;}
-.chips{display:flex;flex-wrap:wrap;gap:0.4rem;margin-bottom:1.5rem;}
-.chip{font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:var(--dim);padding:0.2rem 0.5rem;background:rgba(255,255,255,0.03);border:1px solid var(--border);}
-.pa{font-size:1.2rem;color:var(--dim);transition:color 0.2s,transform 0.2s;display:inline-block;}
+/* ── Experience ── */
+.xp-row{display:grid;grid-template-columns:180px 1fr;gap:2.5rem;padding:1.9rem 0;border-top:1px solid var(--line);}
+.xp-row:first-of-type{border-top:2px solid var(--ink);}
+.xp-when{color:var(--ink-3);font-size:0.9rem;font-weight:500;padding-top:0.35rem;}
+.xp-org{font-family:'Fraunces',serif;font-weight:600;font-size:1.4rem;line-height:1.2;letter-spacing:-0.01em;}
+.xp-role{color:var(--violet);font-weight:600;font-size:0.95rem;margin:0.15rem 0 0.7rem;}
+.xp-desc{color:var(--ink-2);max-width:60ch;font-size:0.98rem;}
+.xp-desc em{font-family:'Fraunces',serif;font-style:italic;}
+
+/* ── Cosmic band ── */
+.cosmos{position:relative;background:var(--cosmos);color:var(--star);overflow:hidden;padding:6.5rem 0;isolation:isolate;}
+.cosmos::before{content:'';position:absolute;inset:0;z-index:0;
+  background:
+    radial-gradient(60% 90% at 78% 15%,rgba(178,74,168,0.30),transparent 60%),
+    radial-gradient(70% 80% at 15% 85%,rgba(91,46,184,0.42),transparent 62%),
+    radial-gradient(50% 60% at 55% 55%,rgba(138,84,224,0.18),transparent 70%),
+    linear-gradient(180deg,var(--cosmos-2),var(--cosmos) 40%,var(--cosmos-2));}
+.cosmos canvas{position:absolute;inset:0;z-index:1;width:100%;height:100%;}
+.cosmos .wrap{position:relative;z-index:2;}
+.cosmos .eyebrow{color:var(--violet-br);}
+.cosmos h2{color:var(--star);margin-bottom:1rem;}
+.cosmos-lede{color:rgba(233,225,246,0.78);max-width:52ch;font-size:1.08rem;}
+
+/* ── Work ── */
+.work-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:2rem;display:flex;flex-direction:column;transition:transform .2s,border-color .2s,box-shadow .25s;}
+.card[href]:hover{transform:translateY(-3px);border-color:rgba(138,84,224,0.4);box-shadow:0 16px 34px rgba(33,26,43,0.09);}
+.card .status{align-self:flex-start;font-size:0.78rem;font-weight:600;letter-spacing:0.02em;color:var(--violet);background:rgba(138,84,224,0.1);padding:0.28rem 0.7rem;border-radius:999px;margin-bottom:1.1rem;}
+.card h3{font-family:'Fraunces',serif;font-weight:600;font-size:1.42rem;line-height:1.18;letter-spacing:-0.01em;margin-bottom:0.8rem;}
+.card p{color:var(--ink-2);font-size:0.95rem;margin-bottom:1.3rem;flex:1;}
+.card p em{font-family:'Fraunces',serif;font-style:italic;}
+.tags{display:flex;flex-wrap:wrap;gap:0.4rem;}
+.t{font-size:0.75rem;color:var(--ink-3);background:rgba(33,26,43,0.045);border:1px solid var(--line);padding:0.22rem 0.55rem;border-radius:7px;}
+.card .go{margin-top:1.2rem;font-weight:600;font-size:0.9rem;color:var(--violet);}
+.card.feature{grid-column:1/-1;background:linear-gradient(120deg,rgba(236,230,241,0.9),rgba(244,241,245,0.6));border-color:rgba(138,84,224,0.28);}
+.feature-top{display:flex;flex-wrap:wrap;gap:2rem;justify-content:space-between;}
+.feature-top>div:first-child{flex:1;min-width:300px;}
+.feature h3{font-size:1.9rem;}
+.comp{display:flex;flex-direction:column;gap:0.7rem;min-width:220px;}
+.comp-box{background:rgba(138,84,224,0.08);border:1px solid rgba(138,84,224,0.18);border-radius:11px;padding:0.9rem 1rem;}
+.comp-box .cl{font-size:0.72rem;font-weight:700;color:var(--violet);letter-spacing:0.04em;margin-bottom:0.25rem;}
+.comp-box .ct{font-size:0.88rem;color:var(--ink-2);}
 
 /* ── Skills ── */
-.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);}
-.sg{background:var(--surface);padding:2rem;transition:background 0.3s;}
-.sg:hover{background:var(--surface2);}
-.sg-icon{font-size:1.5rem;margin-bottom:1rem;display:block;}
-h3.sg-title{font-family:'JetBrains Mono',monospace;font-size:0.8rem;color:var(--accent);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:1.25rem;}
-.sl{list-style:none;}
-.sl li{font-size:0.88rem;color:var(--muted);padding:0.3rem 0;border-bottom:1px solid rgba(255,255,255,0.04);display:flex;align-items:center;gap:0.5rem;}
-.sl li::before{content:'→';color:var(--dim);font-size:0.75rem;}
-.sl li:last-child{border-bottom:none;}
+#skills{background:linear-gradient(180deg,transparent,rgba(236,230,241,0.5) 50%,transparent);}
+.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem;}
+.sk h3{font-family:'Fraunces',serif;font-weight:600;font-size:1.22rem;margin-bottom:1rem;padding-bottom:0.6rem;border-bottom:2px solid var(--ink);}
+.sk ul{list-style:none;}
+.sk li{color:var(--ink-2);font-size:0.94rem;padding:0.4rem 0;border-bottom:1px solid var(--line);}
+.sk li:last-child{border-bottom:none;}
 
 /* ── Contact ── */
-#contact{text-align:center;position:relative;overflow:hidden;}
-.contact-glow{position:absolute;inset:0;background:radial-gradient(ellipse 60% 60% at 50% 100%,rgba(0,212,170,0.06) 0%,transparent 70%);pointer-events:none;}
-.ci{position:relative;z-index:1;}
-.ctag{font-family:'DM Serif Display',serif;font-size:clamp(2rem,5vw,4rem);line-height:1.15;max-width:700px;margin:0 auto 2rem;color:var(--text);}
-.ctag em{font-style:italic;color:var(--accent);}
-.clinks{display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;margin-top:3rem;}
-.clink{display:flex;align-items:center;gap:0.6rem;color:var(--muted);text-decoration:none;font-family:'JetBrains Mono',monospace;font-size:0.82rem;letter-spacing:0.05em;padding:0.7rem 1.5rem;border:1px solid var(--border);transition:color 0.2s,border-color 0.2s,transform 0.2s;}
-.clink:hover{color:var(--accent);border-color:var(--accent);transform:translateY(-2px);}
+#contact{position:relative;text-align:center;padding:7rem 0;overflow:hidden;}
+#contact .glow{position:absolute;left:50%;bottom:-40%;transform:translateX(-50%);width:900px;height:700px;z-index:0;pointer-events:none;filter:blur(70px);
+  background:radial-gradient(circle,rgba(138,84,224,0.2),transparent 65%);}
+#contact .wrap{position:relative;z-index:2;}
+.contact-h{font-family:'Fraunces',serif;font-weight:500;font-size:clamp(2.2rem,5vw,3.6rem);line-height:1.1;letter-spacing:-0.02em;margin-bottom:1.2rem;}
+.contact-h em{font-style:italic;color:var(--violet);}
+.contact-sub{color:var(--ink-2);max-width:44ch;margin:0 auto 2.6rem;}
+.links{display:flex;gap:0.8rem;justify-content:center;flex-wrap:wrap;}
+.link{display:inline-flex;align-items:center;gap:0.5rem;font-weight:600;font-size:0.94rem;padding:0.75rem 1.3rem;border-radius:999px;border:1.5px solid var(--line);transition:border-color .2s,color .2s,transform .18s,background .2s;}
+.link:hover{border-color:var(--violet);color:var(--violet);transform:translateY(-2px);}
+.link.primary{background:var(--violet);color:#fff;border-color:var(--violet);}
+.link.primary:hover{color:#fff;background:#4d26a0;}
 
-/* ── Footer ── */
-footer{padding:2rem 3rem;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
-footer p{font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:var(--dim);letter-spacing:0.05em;}
-footer a{color:var(--accent);text-decoration:none;}
+footer{border-top:1px solid var(--line);padding:2rem;text-align:center;color:var(--ink-3);font-size:0.86rem;}
+footer a{color:var(--violet);font-weight:500;}
 
-/* ── Keyframes ── */
-@keyframes fadeUp{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:none;}}
-@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
-@keyframes scrollP{0%,100%{opacity:0.3;transform:scaleY(0.8);}50%{opacity:1;transform:scaleY(1);}}
-@keyframes blink{0%,100%{opacity:1;}50%{opacity:0;}}
-@keyframes cardIn{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:none;}}
+@keyframes drift1{0%,100%{transform:translate(0,0) scale(1);}50%{transform:translate(-40px,30px) scale(1.08);}}
+@keyframes drift2{0%,100%{transform:translate(0,0) scale(1);}50%{transform:translate(35px,-25px) scale(1.1);}}
 
-@media(max-width:768px){
-  nav{padding:1rem 1.5rem;}nav ul{gap:1.5rem;}
-  section{padding:5rem 1.5rem;}.hero{padding:7rem 1.5rem 4rem;}
-  .about-grid,.proj-grid{grid-template-columns:1fr;}
-  .skills-grid{grid-template-columns:1fr;}
-  footer{flex-direction:column;gap:0.5rem;text-align:center;}
+@media(max-width:820px){
+  .nav-links{position:absolute;top:100%;right:2rem;flex-direction:column;gap:0;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:0.5rem;box-shadow:0 12px 30px rgba(33,26,43,0.12);display:none;min-width:170px;}
+  .nav-links.open{display:flex;}
+  .nav-links a{padding:0.6rem 0.9rem;width:100%;}
+  .nav-links a::after{display:none;}
+  .menu-btn{display:block;}
+  .about-grid{grid-template-columns:1fr;gap:2.5rem;}
+  .work-grid{grid-template-columns:1fr;}
+  .skills-grid{grid-template-columns:1fr;gap:2rem;}
+  .xp-row{grid-template-columns:1fr;gap:0.4rem;}
+  .xp-when{padding-top:0;}
+  .block,.cosmos{padding:4.5rem 0;}
+  .hero{padding:5rem 0 4.5rem;}
+}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;}
+  .bloom-a,.bloom-b{animation:none;}
+  *{transition:none!important;}
 }
 </style>
 </head>
 <body>
 
-<div id="cur"></div>
-<div id="cur-ring"></div>
-
 <nav>
-  <div class="nav-logo">brad<span>.sutton</span></div>
-  <ul>
-    <li><a href="#about">About</a></li>
-    <li><a href="#projects">Projects</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
+  <div class="nav-in">
+    <a href="#top" class="brand">Brad <b>Sutton</b></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu">Menu</button>
+    <div class="nav-links" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#work">Work</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
 </nav>
 
 <!-- Hero -->
-<section class="hero" id="home">
-  <div class="hero-grid"></div>
-  <div class="glow1"></div>
-  <div class="glow2"></div>
-  <div class="hero-content">
-    <p class="eyebrow">Cybersecurity Student &amp; Creative</p>
-    <h1 class="hero-name">Brad<br><em>Sutton</em></h1>
-    <p class="hero-tag">Security-minded. Creatively wired.</p>
-    <p class="hero-desc">Building hands-on security labs, segmented networks, and penetration tools — while drawing from 10+ years in animation and film to bring a sharp eye for detail to everything I touch.</p>
+<header class="hero" id="top">
+  <div class="bloom bloom-a"></div>
+  <div class="bloom bloom-b"></div>
+  <canvas class="hero-stars" id="heroStars"></canvas>
+  <div class="wrap">
+    <span class="kicker"><span class="dot"></span>Cybersecurity student &amp; creative</span>
+    <h1>Brad<span class="two">Sutton</span></h1>
+    <p class="lede">I secure networks and I build things people can use. Ten years designing for film taught me the rest.</p>
     <div class="hero-ctas">
-      <a href="#projects" class="btn-p">View Projects &#x2193;</a>
-      <a href="#contact" class="btn-s">Get In Touch &#x2192;</a>
+      <a href="#work" class="btn btn-1">See the work</a>
+      <a href="#contact" class="btn btn-2">Get in touch</a>
     </div>
   </div>
-  <div class="scroll-hint"><div class="scroll-line"></div><span>Scroll</span></div>
-</section>
+</header>
 
 <!-- About -->
-<section id="about">
-  <div class="section-inner">
-    <p class="sec-label">About Me</p>
-    <h2 class="sec-title">Two worlds,<br>one mindset.</h2>
+<section class="block" id="about">
+  <div class="wrap">
+    <p class="eyebrow">Two worlds, one mindset</p>
+    <h2>The short version.</h2>
     <div class="about-grid">
-      <div class="about-text">
-        <p>I'm a <strong>cybersecurity student</strong> with a deep focus on network engineering, zero-trust architecture, Linux systems, and penetration testing. I approach security as a craft — obsessing over documentation, clean configs, and real-world applicability.</p>
-        <p>Before pivoting into tech, I spent <strong>10+ years in animation and film</strong> — working in team environments, leading and following, mastering deadlines, and developing an obsessive attention to detail. That toolbox transfers directly into everything technical I build.</p>
-        <p>I'm also an active <strong>illustrator and digital artist</strong>, with work spanning character design, fantasy concepts, and poster design. Two worlds — one analytical, one creative — and I'm better for having both.</p>
-        <div class="skill-tags">
-          <span class="tag a">Zero Trust</span><span class="tag a">Network Segmentation</span>
-          <span class="tag p">Penetration Testing</span><span class="tag p">Python</span>
-          <span class="tag">Linux</span><span class="tag">MikroTik</span>
-          <span class="tag">Cisco IOS</span><span class="tag">Homelab</span>
+      <div class="about-body">
+        <p>I'm a <strong>second-year cybersecurity student</strong> at NSCC. Most of my work sits in network engineering, zero-trust segmentation, Linux systems, and penetration testing, and I document what I build: configs, compliance mappings, and pentest-style reports.</p>
+        <p>I came to security after <strong>ten years in animation and film</strong>. For my last two years at Copernicus Studios I led six background artists on <em>Solar Opposites</em> in a remote, cloud-based pipeline. That's where I first handled encrypted client media and access-controlled file structures, well before I had the vocabulary for it.</p>
+        <p>This year I'm also <strong>Student Association President</strong> for NSCC's Institute of Technology campus and CEO of <strong>Atlantean Technologies</strong>, and I still draw: character design, fantasy concepts, and posters.</p>
+        <div class="chips">
+          <span class="chip">Zero trust</span><span class="chip">Network segmentation</span>
+          <span class="chip">Active Directory</span><span class="chip">Python</span>
+          <span class="chip">Linux</span><span class="chip">Ansible</span>
+          <span class="chip">Illustration</span>
         </div>
       </div>
       <div>
-        <div class="stat-grid">
-          <div class="stat"><span class="stat-n">10+</span><span class="stat-l">Years in Animation / Film</span></div>
-          <div class="stat"><span class="stat-n">4</span><span class="stat-l">VLANs in Homelab</span></div>
-          <div class="stat"><span class="stat-n">NIST</span><span class="stat-l">800-53 / CSF Aligned</span></div>
-          <div class="stat"><span class="stat-n">&#x221e;</span><span class="stat-l">Coffee &amp; Curiosity</span></div>
-        </div>
-        <div class="term-box">
-          <p class="term-prompt">$ whoami --interests</p>
-          <p class="term-body">network_engineering<br>zero_trust_architecture<br>soc_analysis &amp; dfir<br>red_team / pentesting<br>linux_systems<br>illustration &amp; design<br>homelab_engineering<span class="tcur"></span></p>
+        <div class="facts">
+          <div class="fact"><span class="l">Studying</span><span class="v">Cybersecurity, NSCC</span></div>
+          <div class="fact"><span class="l">Co-op</span><span class="v">DND, networking</span></div>
+          <div class="fact"><span class="l">Certifications</span><span class="v">A+, Security+, CCNA</span></div>
+          <div class="fact"><span class="l">Based in</span><span class="v">Porters Lake, NS</span></div>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Projects -->
-<section id="projects">
-  <div class="section-inner">
-    <p class="sec-label">Featured Work</p>
-    <h2 class="sec-title">Projects that<br>speak for themselves.</h2>
-    <div class="proj-grid">
+<!-- Experience -->
+<section class="block" id="experience">
+  <div class="wrap">
+    <p class="eyebrow">Where I've been</p>
+    <h2>Experience.</h2>
 
-      <a href="https://github.com/BradJSutt/homelab-segmented-network" target="_blank" class="pc">
-        <div class="pn">01 / 05</div>
-        <span class="ps">&#x2713; Complete</span>
-        <h3 class="pt">Segmented Home Lab Network — Zero Trust</h3>
-        <p class="pd">A fully segmented, multi-VLAN home lab using MikroTik, Cisco, and Linux. Features default-deny firewall policy, NAS isolation, IoT isolation, and a full compliance matrix aligned to NIST 800-53 / CSF. Includes professional PDF reports and complete configs.</p>
-        <div class="chips"><span class="chip">MikroTik RouterOS</span><span class="chip">Cisco IOS</span><span class="chip">VLAN</span><span class="chip">Zero Trust</span><span class="chip">NIST 800-53</span><span class="chip">WireGuard VPN</span></div>
-        <span class="pa">&#x2197;</span>
-      </a>
+    <div class="xp-row">
+      <div class="xp-when">Summer 2026 to present</div>
+      <div>
+        <div class="xp-org">Department of National Defence</div>
+        <div class="xp-role">Networking co-op student, BIS networking department</div>
+        <p class="xp-desc">A summer co-op term where I set and delivered my own project goals inside the department. DND invited me back for a second term, running part-time alongside my second year.</p>
+      </div>
+    </div>
 
-      <a href="https://bradjsutt.github.io/bandito-framework" target="_blank" class="pc o">
-        <div class="pn">02 / 05</div>
-        <span class="ps act">&#x25cf; Active</span>
-        <h3 class="pt">Bandito — Modular Exploitation Framework</h3>
-        <p class="pd">A Metasploit-inspired exploitation framework targeting DVWA — built with a use / set / run CLI, automatic login and CSRF token handling, command injection to interactive shell, PHP webshell and reverse shell upload, XSS payload generation, SQL injection with hash cracking, and a full guided buffer overflow chain from fuzzing to Meterpreter shell.</p>
-        <div class="chips"><span class="chip">Python 3.10+</span><span class="chip">DVWA</span><span class="chip">Command Injection</span><span class="chip">XSS</span><span class="chip">SQLi</span><span class="chip">Buffer Overflow</span><span class="chip">msfvenom</span><span class="chip">Kali Linux</span></div>
-        <span class="pa">&#x2197;</span>
-      </a>
+    <div class="xp-row">
+      <div class="xp-when">2026 to present</div>
+      <div>
+        <div class="xp-org">Atlantean Technologies</div>
+        <div class="xp-role">Co-founder &amp; CEO</div>
+        <p class="xp-desc">Nova Scotia company building CartoCare, a healthcare triage and navigation platform that grew out of the ER Flow hackathon prototype below. I run the company and its infrastructure: a Linux production server behind Cloudflare Tunnel with a separate Tailscale management network, plus self-hosted team tools. Pitched at the Volta AI Mixer.</p>
+      </div>
+    </div>
 
-      <!-- DataJam — full width -->
-      <a href="https://bradjsutt.github.io/ERflow" target="_blank" class="pc" style="grid-column:1/-1;border-top:2px solid var(--accent2);">
-        <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:1rem;">
-          <div style="flex:1;min-width:280px;">
-            <div class="pn">03 / 05</div>
-            <span class="ps act" style="border-color:var(--accent2);color:var(--accent2);">&#x1f3c6; CGI DataJam 2025 — Hackathon</span>
-            <h3 class="pt" style="font-size:2rem;">ER Flow — Predictive ER Intelligence Platform</h3>
-            <p class="pd" style="max-width:680px;">Built at the CGI DataJam hackathon under a healthcare theme. Tackled two root causes of ER inefficiency: an <strong style="color:var(--text);">interactive surge heatmap</strong> fusing meteorological, road, news, historical, and live wait-time APIs to predict hospital overload before it happens — routing patients away from surging ERs to shorter waits nearby. And a <strong style="color:var(--text);">Virtual Rapid Assessment Zone</strong>: an AI-assisted symptom checker scored against CTAS triage levels, filtering CTAS 4 &amp; 5 patients to walk-ins, pharmacies, or virtual care so actual ER staff can focus on critical cases.</p>
+    <div class="xp-row">
+      <div class="xp-when">2026 to 2027</div>
+      <div>
+        <div class="xp-org">NSCC Student Association</div>
+        <div class="xp-role">President, Institute of Technology campus</div>
+        <p class="xp-desc">Elected by campus students for the 2026&ndash;27 year on a platform of bringing industry speakers to campus and getting students into industry conventions.</p>
+      </div>
+    </div>
+
+    <div class="xp-row">
+      <div class="xp-when">2016 to 2024</div>
+      <div>
+        <div class="xp-org">Copernicus Studios</div>
+        <div class="xp-role">Background Artist, Team Lead from 2022</div>
+        <p class="xp-desc">Led six background artists on <em>Solar Opposites</em> seasons 3 to 5 and NDA productions in a remote, cloud-based pipeline, with encrypted client media and access-controlled file structures. Earlier work includes <em>Curious George</em> and <em>Trailer Park Boys: The Animated Series</em>.</p>
+      </div>
+    </div>
+
+    <div class="xp-row">
+      <div class="xp-when">2013 to 2016</div>
+      <div>
+        <div class="xp-org">Cartoon Conrad &amp; Nova Scotia film</div>
+        <div class="xp-role">Environment Lead, Background Artist, Production Assistant</div>
+        <p class="xp-desc">Environment lead on a small team contracted by EA Games for <em>The Simpsons: Tapped Out</em>. Before that, on-set production assistant work across Nova Scotia film shoots.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Cosmic band -->
+<section class="cosmos">
+  <canvas id="fieldStars"></canvas>
+  <div class="wrap">
+    <p class="eyebrow">Selected work</p>
+    <h2>Things I've built.</h2>
+    <p class="cosmos-lede">A segmented home lab, an exploitation framework, a healthcare platform that started at a hackathon, and a decade of illustration. Each one taught me something the last didn't.</p>
+  </div>
+</section>
+
+<!-- Work -->
+<section class="block" id="work">
+  <div class="wrap">
+    <div class="work-grid">
+
+      <a class="card feature" href="https://www.atlas-health.ca" target="_blank" rel="noopener">
+        <div class="feature-top">
+          <div>
+            <span class="status">CGI DataJam 2025 hackathon</span>
+            <h3>ER Flow to ATLAS: predictive ER intelligence</h3>
+            <p>Started at the CGI DataJam under a healthcare theme, aimed at two causes of ER overload. A surge heatmap combines weather, road, news, historical, and live wait-time data to flag hospitals heading into overload and point patients to shorter waits nearby. A Virtual Rapid Assessment Zone scores symptoms against CTAS triage levels and routes CTAS 4 and 5 patients to walk-ins, pharmacies, or virtual care. The prototype became ATLAS, the demo of the platform Atlantean Technologies is now building.</p>
           </div>
-          <div style="display:flex;flex-direction:column;gap:0.75rem;min-width:200px;">
-            <div style="background:rgba(255,107,53,0.08);border:1px solid rgba(255,107,53,0.2);padding:1rem;">
-              <p style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:var(--accent2);letter-spacing:0.1em;margin-bottom:0.5rem;">COMPONENT 01</p>
-              <p style="font-size:0.85rem;color:var(--muted);">Predictive surge heatmap + smart routing</p>
-            </div>
-            <div style="background:rgba(255,107,53,0.08);border:1px solid rgba(255,107,53,0.2);padding:1rem;">
-              <p style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:var(--accent2);letter-spacing:0.1em;margin-bottom:0.5rem;">COMPONENT 02</p>
-              <p style="font-size:0.85rem;color:var(--muted);">Virtual RAZ — AI triage &amp; CTAS scoring</p>
-            </div>
+          <div class="comp">
+            <div class="comp-box"><div class="cl">Component 01</div><div class="ct">Predictive surge heatmap and smart routing</div></div>
+            <div class="comp-box"><div class="cl">Component 02</div><div class="ct">Virtual RAZ: AI triage and CTAS scoring</div></div>
           </div>
         </div>
-        <div class="chips" style="margin-top:1.5rem;"><span class="chip">Leaflet.js</span><span class="chip">Predictive Modelling</span><span class="chip">CTAS Triage</span><span class="chip">Live API Data</span><span class="chip">Heatmap</span><span class="chip">AI Chatbot</span><span class="chip">Healthcare</span></div>
-        <span class="pa" style="color:var(--accent2);">&#x2197; View Live Prototype</span>
+        <div class="tags"><span class="t">Leaflet.js</span><span class="t">Predictive modelling</span><span class="t">CTAS triage</span><span class="t">Live API data</span><span class="t">Healthcare</span></div>
+        <span class="go">View the ATLAS demo →</span>
       </a>
 
-      <div class="pc p">
-        <div class="pn">04 / 05</div>
-        <span class="ps" style="border-color:var(--accent3);color:var(--accent3);">&#x1f6a7; In Progress</span>
-        <h3 class="pt">Plato — Smart Food &amp; Recipe App</h3>
-        <p class="pd">A food-focused app built around making meal planning and recipe discovery genuinely useful. Currently in active development — more details coming as it takes shape.</p>
-        <div class="chips"><span class="chip">In Development</span><span class="chip">Food / Recipes</span><span class="chip">App Design</span></div>
-        <span class="pa">&#x1f6a7;</span>
+      <a class="card" href="https://bradjsutt.github.io/homelab-segmented-network" target="_blank" rel="noopener">
+        <span class="status">Complete</span>
+        <h3>Segmented home lab: zero trust</h3>
+        <p>A fully segmented, multi-VLAN home lab on MikroTik, Cisco, and Linux. Default-deny firewall policy, NAS and IoT isolation, and a compliance matrix mapped to NIST 800-53 and CSF. Ships with professional PDF reports and complete configs.</p>
+        <div class="tags"><span class="t">MikroTik RouterOS</span><span class="t">Cisco IOS</span><span class="t">VLAN</span><span class="t">Zero trust</span><span class="t">NIST 800-53</span><span class="t">WireGuard</span></div>
+        <span class="go">Read the writeup →</span>
+      </a>
+
+      <a class="card" href="https://bradjsutt.github.io/bandito-framework" target="_blank" rel="noopener">
+        <span class="status">Active</span>
+        <h3>Bandito: modular exploitation framework</h3>
+        <p>A Metasploit-inspired framework with a use / set / run CLI: automatic login and CSRF handling, command injection to interactive shell, webshell and reverse shell upload, XSS generation, SQL injection with hash cracking, and a guided buffer-overflow chain from fuzzing to Meterpreter. Built and run only against DVWA in an isolated lab I own.</p>
+        <div class="tags"><span class="t">Python</span><span class="t">DVWA</span><span class="t">Command injection</span><span class="t">XSS</span><span class="t">SQLi</span><span class="t">Buffer overflow</span></div>
+        <span class="go">View the writeup →</span>
+      </a>
+
+      <div class="card">
+        <span class="status">Coursework</span>
+        <h3>Active Directory attack &amp; detection labs</h3>
+        <p>Attack chains against a Windows domain: LLMNR poisoning, Kerberoasting, and Pass-the-Hash, plus BloodHound enumeration of the domain and privilege escalation labs. On the defensive side, a Suricata IDS deployment. Written up as pentest-style reports.</p>
+        <div class="tags"><span class="t">Active Directory</span><span class="t">Kerberoasting</span><span class="t">LLMNR</span><span class="t">Pass-the-Hash</span><span class="t">BloodHound</span><span class="t">Suricata IDS</span></div>
       </div>
 
-      <a href="https://www.artstation.com/brads" target="_blank" class="pc">
-        <div class="pn">05 / 05</div>
-        <span class="ps art">&#x2605; Active</span>
-        <h3 class="pt">Art &amp; Creative Portfolio</h3>
-        <p class="pd">Digital illustrations, character design, and fantasy concept art — including D&amp;D and MTG-inspired pieces, professional posters, and prints. A decade of craft that sharpens the same attention to detail that goes into every lab and config.</p>
-        <div class="chips"><span class="chip">Digital Illustration</span><span class="chip">Character Design</span><span class="chip">Photoshop</span><span class="chip">Fantasy Art</span><span class="chip">ArtStation</span></div>
-        <span class="pa">&#x2197;</span>
+      <a class="card" href="https://www.artstation.com/brads" target="_blank" rel="noopener">
+        <span class="status">Ongoing</span>
+        <h3>Art &amp; creative portfolio</h3>
+        <p>Digital illustration, character design, and fantasy concept art, including D&amp;D and MTG-inspired pieces, professional posters, and prints. The decade that trained the eye I bring to everything else.</p>
+        <div class="tags"><span class="t">Illustration</span><span class="t">Character design</span><span class="t">Photoshop</span><span class="t">Fantasy art</span></div>
+        <span class="go">View on ArtStation →</span>
       </a>
 
     </div>
@@ -291,37 +387,47 @@ footer a{color:var(--accent);text-decoration:none;}
 </section>
 
 <!-- Skills -->
-<section id="skills">
-  <div class="section-inner">
-    <p class="sec-label">Technical Skills</p>
-    <h2 class="sec-title">The full stack<br>of what I know.</h2>
+<section class="block" id="skills">
+  <div class="wrap">
+    <p class="eyebrow">The toolkit</p>
+    <h2>What I work with.</h2>
     <div class="skills-grid">
-      <div class="sg">
-        <span class="sg-icon">&#x1f6e1;</span>
-        <h3 class="sg-title">Security &amp; Networking</h3>
-        <ul class="sl">
-          <li>VLANs, routing, NAT, firewalling</li><li>MikroTik RouterOS</li><li>Cisco IOS</li>
-          <li>Network segmentation (zero trust)</li><li>Threat modeling (STRIDE, kill chain)</li>
-          <li>Wireshark &amp; packet sniffing</li><li>WireGuard VPN</li>
-          <li>NMAP, Nessus, Gobuster</li><li>Bloodhound, Hashcat</li>
+      <div class="sk">
+        <h3>Security &amp; networking</h3>
+        <ul>
+          <li>VLANs, routing, NAT, firewalling</li>
+          <li>Cisco IOS, MikroTik RouterOS, VyOS</li>
+          <li>Network segmentation (zero trust)</li>
+          <li>Threat modelling (STRIDE, kill chain)</li>
+          <li>Wireshark, WireGuard, Tailscale</li>
+          <li>Nmap, Nessus, Gobuster</li>
+          <li>BloodHound, Hashcat, Suricata IDS</li>
+          <li>Active Directory, Windows Server</li>
         </ul>
       </div>
-      <div class="sg">
-        <span class="sg-icon">&#x1f4bb;</span>
-        <h3 class="sg-title">Programming &amp; Systems</h3>
-        <ul class="sl">
-          <li>Python (beginner–intermediate)</li><li>Bash scripting</li><li>SQL / MySQL</li>
-          <li>Linux (Mint, Debian, Ubuntu, Kali)</li><li>VMWare Workstation</li>
-          <li>Git &amp; GitHub</li><li>Plex media server</li><li>Linux virtualization</li>
+      <div class="sk">
+        <h3>Programming &amp; systems</h3>
+        <ul>
+          <li>Python, Bash</li>
+          <li>SQL, MySQL</li>
+          <li>Linux (Mint, Debian, Ubuntu, Kali)</li>
+          <li>VMware Workstation</li>
+          <li>Git &amp; GitHub</li>
+          <li>Ansible, Containerlab</li>
+          <li>Cloudflare Tunnel, Traefik, Dokploy</li>
+          <li>Vue, Vite</li>
         </ul>
       </div>
-      <div class="sg">
-        <span class="sg-icon">&#x1f3a8;</span>
-        <h3 class="sg-title">Creative &amp; Soft Skills</h3>
-        <ul class="sl">
-          <li>Adobe Photoshop</li><li>Graphic design &amp; layout</li>
-          <li>Documentation &amp; technical writing</li><li>Team leadership (10+ yrs film)</li>
-          <li>Attention to detail</li><li>Digital illustration</li><li>Character &amp; concept design</li>
+      <div class="sk">
+        <h3>Creative &amp; soft skills</h3>
+        <ul>
+          <li>Adobe Photoshop</li>
+          <li>Graphic design &amp; layout</li>
+          <li>Documentation &amp; technical writing</li>
+          <li>Team leadership</li>
+          <li>Attention to detail</li>
+          <li>Digital illustration</li>
+          <li>Character &amp; concept design</li>
         </ul>
       </div>
     </div>
@@ -330,61 +436,56 @@ footer a{color:var(--accent);text-decoration:none;}
 
 <!-- Contact -->
 <section id="contact">
-  <div class="contact-glow"></div>
-  <div class="section-inner ci">
-    <p class="sec-label" style="text-align:center;margin:0 auto 1rem;">Get In Touch</p>
-    <div class="ctag">Let's talk <em>security,</em><br>creativity, or both.</div>
-    <p style="color:var(--muted);font-size:1rem;max-width:500px;margin:0 auto;">Open to internships, entry-level security roles, freelance creative work, and interesting conversations about homelabs and art.</p>
-    <div class="clinks">
-      <a href="mailto:bradsutt@proton.me" class="clink">&#x2709; bradsutt@proton.me</a>
-      <a href="https://www.linkedin.com/in/brad-sutton-135105a7" target="_blank" class="clink">&#x2197; LinkedIn</a>
-      <a href="https://github.com/BradJSutt" target="_blank" class="clink">&#x2325; GitHub</a>
-      <a href="https://www.artstation.com/brads" target="_blank" class="clink">&#x2605; ArtStation</a>
+  <div class="glow"></div>
+  <div class="wrap">
+    <p class="eyebrow">Get in touch</p>
+    <div class="contact-h">Let's talk <em>security,</em><br>creativity, or both.</div>
+    <p class="contact-sub">Open to co-op placements, entry-level security roles, freelance creative work, and conversations about home labs and art.</p>
+    <div class="links">
+      <a class="link primary" href="mailto:bradsutt@proton.me">Email me</a>
+      <a class="link" href="https://www.linkedin.com/in/brad-sutton-135105a7" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="link" href="https://github.com/BradJSutt" target="_blank" rel="noopener">GitHub</a>
+      <a class="link" href="https://www.artstation.com/brads" target="_blank" rel="noopener">ArtStation</a>
     </div>
   </div>
 </section>
 
 <footer>
-  <p>&#169; 2026 Brad Sutton — Built with intent, not templates.</p>
-  <p><a href="https://github.com/BradJSutt">github.com/BradJSutt</a></p>
+  <p>&copy; 2026 Brad Sutton &nbsp;·&nbsp; <a href="https://github.com/BradJSutt">github.com/BradJSutt</a></p>
 </footer>
 
 <script>
-// ── Cursor ──
-const cur = document.getElementById('cur');
-const ring = document.getElementById('cur-ring');
-let mx=0, my=0, rx=0, ry=0, started=false;
+// Mobile menu
+const mb=document.getElementById('menuBtn'), nl=document.getElementById('navLinks');
+mb.addEventListener('click',()=>nl.classList.toggle('open'));
+nl.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nl.classList.remove('open')));
 
-document.addEventListener('mousemove', e => {
-  mx = e.clientX; my = e.clientY;
-  cur.style.left = mx+'px'; cur.style.top = my+'px';
-  if(!started){ started=true; cur.classList.add('on'); ring.classList.add('on'); }
-});
+// Active section in nav
+const links=[...nl.querySelectorAll('a')];
+const map={};
+links.forEach(a=>{const id=a.getAttribute('href').slice(1);const el=document.getElementById(id);if(el)map[id]=a;});
+const io=new IntersectionObserver(es=>{
+  es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.remove('on'));const a=map[e.target.id];if(a)a.classList.add('on');}});
+},{rootMargin:'-45% 0px -50% 0px'});
+Object.keys(map).forEach(id=>io.observe(document.getElementById(id)));
 
-(function tick(){
-  rx += (mx-rx)*0.12; ry += (my-ry)*0.12;
-  ring.style.left = rx+'px'; ring.style.top = ry+'px';
-  requestAnimationFrame(tick);
-})();
-
-document.querySelectorAll('a,button,.pc').forEach(el=>{
-  el.addEventListener('mouseenter',()=>{ cur.classList.add('hov'); ring.classList.add('hov'); });
-  el.addEventListener('mouseleave',()=>{ cur.classList.remove('hov'); ring.classList.remove('hov'); });
-});
-
-// ── Section reveal (labels + titles only) ──
-const so = new IntersectionObserver(entries=>{
-  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('reveal'); });
-},{threshold:0.1});
-document.querySelectorAll('section').forEach(s=>so.observe(s));
-
-// ── Parallax hero glows ──
-window.addEventListener('mousemove', e=>{
-  const x=(e.clientX/window.innerWidth-0.5)*30;
-  const y=(e.clientY/window.innerHeight-0.5)*30;
-  document.querySelector('.glow1').style.transform=`translate(${x}px,${y}px)`;
-  document.querySelector('.glow2').style.transform=`translate(${-x*0.5}px,${-y*0.5}px)`;
-});
+// Starfield
+const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function starfield(canvas,{count,color,twinkle,drift}){
+  const ctx=canvas.getContext('2d');let stars=[],raf,w,h,dpr=Math.min(window.devicePixelRatio||1,2);
+  function size(){const r=canvas.getBoundingClientRect();w=r.width;h=r.height;canvas.width=w*dpr;canvas.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+    stars=Array.from({length:count},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.3+0.3,a:Math.random()*0.6+0.2,s:Math.random()*0.6+0.2,ph:Math.random()*6.28}));}
+  function draw(t){ctx.clearRect(0,0,w,h);
+    for(const st of stars){let al=st.a;if(twinkle)al=st.a+Math.sin(t*0.001*st.s+st.ph)*0.25;
+      if(drift){st.y+=st.s*0.06;if(st.y>h+2){st.y=-2;st.x=Math.random()*w;}}
+      ctx.globalAlpha=Math.max(0.05,al);ctx.fillStyle=color;ctx.beginPath();ctx.arc(st.x,st.y,st.r,0,6.283);ctx.fill();}
+    ctx.globalAlpha=1;raf=requestAnimationFrame(draw);}
+  size();
+  if(reduce){draw(0);cancelAnimationFrame(raf);}else{raf=requestAnimationFrame(draw);}
+  window.addEventListener('resize',()=>{size();if(reduce)draw(0);});
+}
+starfield(document.getElementById('heroStars'),{count:70,color:'#8A54E0',twinkle:true,drift:false});
+starfield(document.getElementById('fieldStars'),{count:160,color:'#E9E1F6',twinkle:true,drift:true});
 </script>
 </body>
 </html>
