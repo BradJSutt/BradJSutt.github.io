@@ -4,7 +4,7 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Trellis | Brad Sutton</title>
-<meta name="description" content="An app for our household: workout plans, weekly meals, priced grocery lists and progress trends, in one local-first TypeScript app."/>
+<meta name="description" content="An app for our household, currently in testing: workout plans, weekly meals, priced grocery lists and progress trends in one TypeScript app."/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
@@ -30,7 +30,7 @@
     
     <p class="eyebrow">Project documentation</p>
     <h1 class="title">Trellis</h1>
-    <p class="subtitle">Local-first household health companion</p>
+    <p class="subtitle">Household health companion (in testing)</p>
     <div class="tags"><span class="tag">TypeScript</span><span class="tag">React 19</span><span class="tag">Hono</span><span class="tag">SQLite</span><span class="tag">Playwright</span><span class="tag">Docker</span></div>
     
   </div>
@@ -46,7 +46,7 @@
 <hr />
 <h2 id="why-i-built-it">Why I built it</h2>
 <p>Most fitness apps I've used keep everything in separate pieces. The workouts live in one app, the meal plan in another, the grocery list somewhere else, and the weekly spending is a pile of receipts. None of them know what my week actually looks like or what equipment is in the house.</p>
-<p>Trellis puts those pieces in one place for a two-person household. It runs on my own machine, keeps the data in one SQLite file, and installs on a phone as a PWA.</p>
+<p>Trellis puts those pieces in one place for a two-person household. Right now it's in testing with my household and runs on my own machine, with the data in one SQLite file and an installable phone app. If it turns out useful for other people, I'd like to offer it as a hosted service later, so I've tried to keep the data model and deployment easy to move.</p>
 <h2 id="what-it-does">What it does</h2>
 <p><strong>Training.</strong> It generates a weekly plan from the days you actually have free, the equipment you own and how long a session can run. There are 1 to 7 day splits, duration fitting and movement-pattern balance. You can paste in a routine you already follow and it parses the text into exercises. The session player is called the Chain: drag a card past a gate to finish it, drag it back to undo, reorder within a zone, or use the keyboard instead.</p>
 <p><strong>Meals and Market.</strong> The weekly meal planner respects the strictest diet in the household, combines everyone's allergies and dislikes, keeps weeknight cooking inside a prep-time limit and tries not to repeat the same cuisine all week. There are 91 foods and 37 original recipes. Nutrition is calculated from the ingredients when you read it, not stored as stale numbers. The meal plan turns into an aisle-ordered grocery list. There is a manual price book and an optional flyer lookup. Every price is shown with its source, the date it was observed and a confidence level. Expired flyers are ignored, and the app never calls a price "live".</p>
@@ -136,7 +136,7 @@
 </ul>
 <h2 id="what-isnt-done-yet">What isn't done yet</h2>
 <ul>
-<li>I built this over one day with AI coding agents working under my direction. I wrote the requirements and made the design calls, and reviewed and tested what came back. It is a household v0.1 with clean demo data. Nobody else is using it.</li>
+<li>I built this over one day with AI coding agents working under my direction. I wrote the requirements and made the design calls, and reviewed and tested what came back. It is still in testing with my household and is not a public product. Nobody outside the house is using it yet.</li>
 <li>Offline mode is read-only on purpose. Changes need a connection. I haven't tested real-device touch behaviour or installing it on an actual iPhone or Android phone yet.</li>
 <li>The passcode is household-grade. Rate limits reset on restart, there is no CSRF token beyond <code>SameSite=Lax</code>, and the passcode is off by default because it only runs on my tailnet.</li>
 <li>Flyer prices come from an unofficial endpoint behind a feature flag. They are labelled as estimates and should not be treated as live quotes.</li>
