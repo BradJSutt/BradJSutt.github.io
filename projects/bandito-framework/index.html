@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Bandito Framework | Brad Sutton</title>
+<meta name="description" content="A Metasploit-inspired Python framework for structured DVWA and buffer-overflow lab exercises, with dynamic module loading and a shared operator console."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/assets/docs.css"/>
+</head>
+<body>
+<nav class="top">
+  <div class="nav-in">
+    <a href="/" class="brand">Brad <b>Sutton</b></a>
+    <div class="nav-links">
+      <a href="/">Home</a>
+      <a href="/projects/">Projects</a>
+      <a href="/#skills">Skills</a>
+      <a href="https://github.com/BradJSutt" target="_blank" rel="noopener">GitHub</a>
+      <a href="mailto:bradsutt@proton.me">Email</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="crumbs"><a href="/">Home</a> / <a href="/projects/">Projects</a> / Bandito Framework</div>
+    <div class="badge">Authorized labs only</div>
+    <p class="eyebrow">Project documentation</p>
+    <h1 class="title">Bandito Framework</h1>
+    <p class="subtitle">Modular authorized exploitation lab</p>
+    <div class="tags"><span class="tag">Python</span><span class="tag">DVWA</span><span class="tag">SQLi</span><span class="tag">XSS</span><span class="tag">Buffer overflow</span></div>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <article class="prose">
+      <p><strong>Type:</strong> Academic / personal security tooling project (authorized isolated labs only)<br />
+<strong>Dates:</strong> 2026<br />
+<strong>Role:</strong> Designer and developer<br />
+<strong>Stack:</strong> Python 3.10+ · DVWA (Damn Vulnerable Web Application) · Kali Linux · Hashcat · Metasploit / msfvenom<br />
+<strong>Repository:</strong> <a href="https://github.com/BradJSutt/bandito-framework">https://github.com/BradJSutt/bandito-framework</a> (public)<br />
+<strong>Landing page:</strong> <a href="https://bradjsutt.github.io/bandito-framework">https://bradjsutt.github.io/bandito-framework</a></p>
+<blockquote>
+<p><strong>Authorized use only.</strong> Bandito was built and exercised only against DVWA and a deliberately vulnerable buffer-overflow target in isolated lab environments that I control. It is not intended for, and has not been used against, any system without written authorization.</p>
+</blockquote>
+<hr />
+<h2 id="overview">Overview</h2>
+<p>Bandito is a Metasploit-inspired, modular Python framework for structured web and binary exploitation exercises. It provides a consistent <code>use</code> / <code>set</code> / <code>run</code> / <code>show options</code> / <code>browse</code> command-line experience, automatic module discovery, and shared base classes so each module only implements its own options and <code>run()</code> logic.</p>
+<p>The project was built for a security course assignment covering multiple vulnerability classes, and doubles as a study in framework architecture, session handling and clear operator UX.</p>
+<h2 id="modules-present-in-the-repository">Modules present in the repository</h2>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>What it demonstrates</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Core framework</strong> (<code>bandito.py</code>, <code>base_module.py</code>, <code>dvwa_base.py</code>, <code>utils.py</code>)</td>
+<td>Metasploit-style interactive console; dynamic module loading; <code>BaseModule</code> contract; shared <code>DVWABase</code> with automatic DVWA login and CSRF-token handling; colour output and banner.</td>
+</tr>
+<tr>
+<td><strong>Reflected XSS</strong> (<code>modules/xss/xss.py</code>)</td>
+<td>Starts a local HTTP catch server, drives the DVWA reflected-XSS page and generates a payload for the lab exercise.</td>
+</tr>
+<tr>
+<td><strong>Stored XSS</strong> (<code>modules/xss/xss_stored.py</code>)</td>
+<td>Stored-XSS lab workflow with a local catch server and payload generation.</td>
+</tr>
+<tr>
+<td><strong>SQL injection</strong> (<code>modules/sqli/sqli.py</code>)</td>
+<td>Automated DVWA login, database hash dump and Hashcat cracking workflow.</td>
+</tr>
+<tr>
+<td><strong>Buffer overflow — analysis</strong> (<code>modules/buffer_overflow/benjis_snack_vault_analysis.py</code>)</td>
+<td>Guided workflow from fuzzing → pattern creation → offset discovery → bad-character analysis → EIP control, saving structured results to JSON.</td>
+</tr>
+<tr>
+<td><strong>Buffer overflow — exploit</strong> (<code>modules/buffer_overflow/benjis_snack_vault_bo.py</code>)</td>
+<td>Consumes the analysis results, generates a payload with <code>msfvenom</code> and runs the exploit against the lab target.</td>
+</tr>
+<tr>
+<td><strong>Web UI</strong> (<code>index.html</code>)</td>
+<td>Static project/portfolio landing page included in the repository.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Accuracy note:</strong> the README describes a command-injection → RCE module (<code>modules/command_injection/rce.py</code>), but that file is not present in the current public repository. This write-up only claims the modules listed above, which are committed to the repository.</p>
+<h2 id="skill-how-it-was-used-outcome">Skill → how it was used → outcome</h2>
+<table>
+<thead>
+<tr>
+<th>Skill</th>
+<th>How it was used</th>
+<th>Outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Python architecture &amp; extensibility</strong></td>
+<td>Designed a module base class and a dynamic loader that discovers any <code>BaseModule</code> subclass under <code>modules/</code>. Defined a consistent option schema (<code>value</code>, <code>required</code>, <code>description</code>) and a shared DVWA base class for login and CSRF handling.</td>
+<td>Adding a module means adding one file and restarting Bandito; the README documents the contract with a minimal example.</td>
+</tr>
+<tr>
+<td><strong>Operator experience</strong></td>
+<td>Built an interactive console with <code>use</code>, <code>set</code>, <code>run</code>, <code>show options</code> and <code>browse</code>, ANSI colour output, banner and a consistent prompt.</td>
+<td>A repeatable, readable workflow for multi-step lab exercises instead of ad-hoc one-off scripts.</td>
+</tr>
+<tr>
+<td><strong>Web exploitation fundamentals</strong></td>
+<td>Exercised SQL injection and reflected/stored XSS against DVWA in an isolated lab; automated session establishment and CSRF-token extraction.</td>
+<td>Working lab modules for SQLi hash extraction and both XSS variants.</td>
+</tr>
+<tr>
+<td><strong>Binary exploitation workflow</strong></td>
+<td>Encoded the classic buffer-overflow methodology as a guided analysis module: fuzz for crash, find offset with a cyclic pattern, identify bad characters, then verify EIP control. Saved results as JSON for the exploit module.</td>
+<td>The analysis is reproducible and feeds directly into the exploit stage; the workflow mirrors how real lab assessments are documented.</td>
+</tr>
+<tr>
+<td><strong>Tool integration</strong></td>
+<td>Integrated DVWA, Hashcat, Metasploit's <code>msfvenom</code> and local Python HTTP listeners behind one console.</td>
+<td>Demonstrated how separate security tools can be orchestrated while keeping scope and targeting explicit.</td>
+</tr>
+<tr>
+<td><strong>Ethics &amp; scope discipline</strong></td>
+<td>Built modules exclusively for DVWA and a named lab target; documented authorized-use-only intent in the README and project page.</td>
+<td>The project is clearly framed as educational lab tooling, not a general-purpose attack tool.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="repository-facts">Repository facts</h2>
+<ul>
+<li>~1,200 lines of Python across the framework and modules, plus <code>index.html</code>.</li>
+<li>Git history shows iterative development across lab sessions (fuzzer upgrades, analysis modes, naming and packaging).</li>
+<li>Public repository: <a href="https://github.com/BradJSutt/bandito-framework">https://github.com/BradJSutt/bandito-framework</a>.</li>
+</ul>
+<h2 id="limitations-honest-notes">Limitations / honest notes</h2>
+<ul>
+<li>Targets DVWA and one named buffer-overflow lab binary; it is not a general exploit framework.</li>
+<li>Buffer-overflow modules require a Linux environment with Metasploit tooling installed.</li>
+<li>The README's command-injection module is not currently committed; the framework does not claim that capability here.</li>
+<li>Built as coursework; some code quality and documentation rough edges remain.</li>
+</ul>
+<h2 id="what-i-would-do-next">What I would do next</h2>
+<ul>
+<li>Add unit tests for option handling and module discovery.</li>
+<li>Reconcile the README with the committed module list (or restore the missing module).</li>
+<li>Add a short write-up of each lab exercise with defensive recommendations.</li>
+</ul>
+<hr />
+<p><em>Public repository — educational and authorized lab use only.</em></p>
+      <a class="back" href="/projects/">← All projects</a>
+    </article>
+  </div>
+</main>
+
+<footer>
+  <p>&copy; 2026 Brad Sutton &nbsp;·&nbsp; <a href="/">bradjsutt.github.io</a> &nbsp;·&nbsp; <a href="https://github.com/BradJSutt">github.com/BradJSutt</a></p>
+</footer>
+</body>
+</html>

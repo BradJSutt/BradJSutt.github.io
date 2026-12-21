@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Trellis | Brad Sutton</title>
+<meta name="description" content="A full-stack TypeScript PWA that connects schedule-aware workouts, weekly meal plans, honestly-priced grocery lists and progress insights."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/assets/docs.css"/>
+</head>
+<body>
+<nav class="top">
+  <div class="nav-in">
+    <a href="/" class="brand">Brad <b>Sutton</b></a>
+    <div class="nav-links">
+      <a href="/">Home</a>
+      <a href="/projects/">Projects</a>
+      <a href="/#skills">Skills</a>
+      <a href="https://github.com/BradJSutt" target="_blank" rel="noopener">GitHub</a>
+      <a href="mailto:bradsutt@proton.me">Email</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="crumbs"><a href="/">Home</a> / <a href="/projects/">Projects</a> / Trellis</div>
+    
+    <p class="eyebrow">Project documentation</p>
+    <h1 class="title">Trellis</h1>
+    <p class="subtitle">Local-first household health companion</p>
+    <div class="tags"><span class="tag">TypeScript</span><span class="tag">React 19</span><span class="tag">Hono</span><span class="tag">SQLite</span><span class="tag">Playwright</span><span class="tag">Docker</span></div>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <article class="prose">
+      <p><strong>Type:</strong> Personal full-stack software project<br />
+<strong>Dates:</strong> 19 December 2026 (v0.1, eight documented delivery sessions); handoff documentation 21 December 2026<br />
+<strong>Role:</strong> Product owner, requirements and design decisions, QA and operator<br />
+<strong>Stack:</strong> TypeScript monorepo (npm workspaces) · React 19 + Vite 8 PWA · Hono 5 on Node · Drizzle ORM + SQLite (WAL) · Zod 4 · Vitest · Playwright · Biome · Docker · Tailscale<br />
+<strong>Repository:</strong> Private — code walkthrough available on request</p>
+<hr />
+<h2 id="the-problem">The problem</h2>
+<p>Most fitness apps keep four things separate: <strong>the week you actually have, the meals you actually cook, what those groceries cost at your local stores, and whether any of it is working.</strong> Trellis connects them in one private, local-first web app for a two-person household.</p>
+<h2 id="what-it-does">What it does</h2>
+<ul>
+<li><strong>Train:</strong> schedule-aware workout generation from real equipment and available days (1–7 day splits, duration fitting, movement-pattern balance); routine-text import; a custom drag-to-complete <strong>Chain</strong> workout player with a keyboard alternative.</li>
+<li><strong>Meals:</strong> weekly meal planning that respects the strictest dietary pattern, allergy and dislike unions, weeknight prep-time ceilings and cuisine variety; food logging against calculated targets; 91 foods and 37 original recipes with macros computed on read.</li>
+<li><strong>Market:</strong> turns the meal plan into aisle-ordered grocery lists; a manual price book plus opt-in local flyer price estimates. Every estimate is labelled with source, observation date and confidence; expired flyers are ignored and "live" is never claimed.</li>
+<li><strong>Insights / Momentum:</strong> 7- and 30-day weight trends, training consistency, nutrition averages and market spending in a non-punitive weekly review.</li>
+<li><strong>Installable PWA:</strong> offline read-only Today and Insights views, update toast and install prompt.</li>
+<li><strong>Household-grade passcode auth:</strong> optional, off by default on the private tailnet.</li>
+<li><strong>Data portability:</strong> versioned JSON export, CSV exports, online SQLite backup and transactional restore.</li>
+</ul>
+<h2 id="architecture">Architecture</h2>
+<pre><code>┌──────────────────────────── apps/web ─────────────────────────────┐
+│ React 19 + Vite 8 PWA · React Router 8 · Tailwind CSS v4          │
+│ TanStack Query · dnd-kit · motion · hand-written service worker   │
+└───────────────────────────────┬───────────────────────────────────┘
+                                │ shared Zod contracts (@trellis/shared)
+┌───────────────────────────────▼───────────────────────────────────┐
+│ apps/api — Hono 5 on Node 26                                      │
+│ routes → services → Drizzle ORM → SQLite (WAL) · 8 migrations      │
+│ optional passcode auth · exports/backup/restore                    │
+└───────────────────────────────┬───────────────────────────────────┘
+                                │
+┌───────────────────────────────▼───────────────────────────────────┐
+│ packages/shared — pure domain logic (no Node/DOM imports)         │
+│ generator · routine importer · meal planner · market · insights    │
+└────────────────────────────────────────────────────────────────────┘
+       One multi-stage, non-root Docker container → 127.0.0.1:8790
+       → Tailscale Serve HTTPS (private tailnet)
+</code></pre>
+<h2 id="skill-how-it-was-used-outcome">Skill → how it was used → outcome</h2>
+<table>
+<thead>
+<tr>
+<th>Skill</th>
+<th>How it was used</th>
+<th>Outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Full-stack software architecture</strong></td>
+<td>Designed an npm-workspaces monorepo with three strict boundaries: pure <code>packages/shared</code>, a typed Hono API with routes → services → database, and a React PWA. Wrote 7 Architecture Decision Records, an architecture document, a data-model document and a design-system spec. Packaged as one multi-stage, non-root Docker container with a healthcheck and persisted data volume.</td>
+<td>v0.1 shipped with 10 feature pages, ~91 API route registrations, 8 SQL migrations and ~38,700 lines of TypeScript/TSX.</td>
+</tr>
+<tr>
+<td><strong>Domain modelling &amp; algorithms</strong></td>
+<td>Implemented pure TypeScript modules for schedule-aware workout generation, heuristic routine-text parsing, household meal planning, grocery aggregation with pack rounding, unit-price and confidence-ageing math, and 7-day rolling-average / adherence summaries. Enforced canonical storage units (kg, cm, g, ml, s; integer CAD cents) and computed nutrition on read.</td>
+<td>99 shared-domain unit tests; 37 recipes and 91 foods compute nutrition on read, making stale values structurally impossible.</td>
+</tr>
+<tr>
+<td><strong>API design, validation &amp; security</strong></td>
+<td>Built a versioned <code>/api/v1</code> API with Zod request/response contracts shared between client and server, thin validated handlers and structured errors. Added optional passcode auth: salted <strong>scrypt</strong> hash, 256-bit session tokens stored only as SHA-256 hashes with 30-day expiry, <code>HttpOnly</code>/<code>SameSite=Lax</code> cookies, and in-memory rate limiting (5 failures → 5-minute lock). Coarsened location intake to city/forward sortation area only.</td>
+<td>77 API tests covering CRUD, auth lifecycle, rate limiting, exports and restore rules; health data stays in one local SQLite file.</td>
+</tr>
+<tr>
+<td><strong>Accessible, mobile-first UX</strong></td>
+<td>Built a phone-first React PWA with a custom dnd-kit "Chain" (drag across a gate to complete, drag back to restore, reorder within zones, keyboard alternative, reduced-motion support, optimistic persistence with rollback). Hand-wrote the manifest and service worker for installability and offline read-only views. Ran axe in CI and fixed contrast, ARIA and a real 57 px horizontal overflow at 320 px.</td>
+<td>Zero serious/critical axe WCAG 2.1 A/AA violations across 7 key routes; no horizontal overflow at 320, 390 or 640 px; main JS 110.1 KB gzip and CSS 11.6 KB gzip against a 250 KB budget, with lazy routes.</td>
+</tr>
+<tr>
+<td><strong>Database design &amp; backup/recovery</strong></td>
+<td>Modelled 24+ user-domain tables across 8 append-only Drizzle migrations. Built versioned JSON export (<code>trellis-export</code> v1, excluding auth secrets and licensed exercise data), CSV exports for four datasets, consistent online SQLite backups with retention pruning, and a transactional whitelist-column JSON restore that refuses to run while a passcode is enabled.</td>
+<td>Data can be exported, backed up and restored through both UI and CLI; E2E tests download and assert JSON/CSV/SQLite content and restore a JSON export through the UI.</td>
+</tr>
+<tr>
+<td><strong>Third-party integrations &amp; honest-data design</strong></td>
+<td>Integrated OpenStreetMap-based store discovery (Nominatim + Overpass with mirror failover, pacing and caching) and an opt-in, feature-flagged flyer-price adapter with serialised rate limiting (≥1 s), 6-hour cache, 8-second timeout and graceful degradation when disabled. Designed append-only price observations where every estimate carries source, date and confidence.</td>
+<td>Live 6-item flyer check matched 6/6 in ~5.2 s; tests use saved fixtures and never hit the network; the UI never labels an estimate "live" and never fabricates a price.</td>
+</tr>
+<tr>
+<td><strong>Testing, CI/CD &amp; operations</strong></td>
+<td>Set up GitHub Actions CI running Biome lint, strict typecheck, 176 Vitest unit/API tests, a production build and 3 Playwright E2E tests (full onboarding → training → Chain → meal plan → Market → Insights → backup/restore; passcode/PWA/offline; axe accessibility audit) against an isolated temporary-database server. Wrote the multi-stage Dockerfile and Compose loopback binding.</td>
+<td>CI green (~2 minutes including Chromium and E2E); the suite caught and drove fixes for the 320 px overflow and contrast/ARIA issues before release.</td>
+</tr>
+<tr>
+<td><strong>Requirements, documentation &amp; delivery</strong></td>
+<td>Turned an open-ended personal brief into a phased roadmap with acceptance criteria (Phases 0–5), 7 ADRs, data-model and design-system specs, a six-step onboarding flow, a live progress/session log and an agent operating manual. Delivered in eight documented vertical-slice sessions.</td>
+<td>Complete v0.1 with full handoff documentation; a new contributor can resume from docs alone.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="verified-numbers-as-of-21-december-2026">Verified numbers (as of 21 December 2026)</h2>
+<ul>
+<li>1 day of delivery (19 December 2026), 8 sessions; 20 commits before the handoff commit; 217 tracked files.</li>
+<li>~38,700 lines of TypeScript/TSX (23,568 <code>.ts</code> + 15,117 <code>.tsx</code>).</li>
+<li>13 API route modules, ~91 route registrations, 10 feature pages.</li>
+<li>8 SQL migrations (0000–0007), 24+ user-domain tables.</li>
+<li><strong>176 Vitest tests passing</strong> (99 shared + 77 API) and <strong>3 Playwright E2E tests passing</strong> (~43 s), including axe WCAG 2.1 A/AA on 7 routes.</li>
+<li>CI: GitHub Actions green (~2 min 8 s at last verify).</li>
+<li>Exercise library: 708 exercises and 1,231 illustrations (fetched at setup; not redistributed).</li>
+<li>Nutrition seed: 91 foods, 37 original recipes across 14 cuisine labels.</li>
+<li>Frontend: 110.1 KB gzip JS main + 11.6 KB gzip CSS (budget 250 KB).</li>
+<li>Accessibility: 0 serious/critical axe WCAG 2.1 A/AA violations across 7 routes.</li>
+<li>Responsive checks: 320 / 390 / 640 px, zero horizontal overflow on core flows.</li>
+<li>Deployment: multi-stage non-root Docker image with healthcheck; loopback binding + Tailscale Serve HTTPS; installable PWA.</li>
+</ul>
+<h2 id="honest-limitations">Honest limitations</h2>
+<ul>
+<li>Solo personal project built with AI coding-agent assistance under my direction; it is a household v0.1 with clean demo data, not a public product with active users.</li>
+<li>PWA offline mode is <strong>read-only by design</strong>; mutations need connectivity. Real-device touch tuning and iOS/Android install were not yet confirmed at handoff.</li>
+<li>Auth is household-grade, not internet-grade: rate limits reset on restart, no CSRF token beyond <code>SameSite=Lax</code>, passcode is off by default on the tailnet.</li>
+<li>Flyer lookup uses an unofficial, unlicensed endpoint behind a feature flag and is explicitly labelled an estimate.</li>
+<li>Manual screen-reader and full keyboard run-throughs and LCP profiling remain open. Axe audits and 320/390/640 px E2E checks are done.</li>
+<li>No medical claims: nutrition and price outputs are estimates with disclosed formulas.</li>
+<li>The repository is private. It contains no personal health data (<code>data/</code> is gitignored) but does contain host-specific deployment notes, so it is not published as-is.</li>
+</ul>
+<h2 id="what-i-would-do-next">What I would do next</h2>
+<ul>
+<li>Real-phone touch tuning and manual accessibility passes.</li>
+<li>Scheduled automatic backup job (the backup scripts exist; scheduling is the gap).</li>
+<li>Recipe URL/JSON-LD import and ingredient-level substitutions.</li>
+<li>Public demo deployment with synthetic data.</li>
+</ul>
+<hr />
+<p><em>Private repository — walkthrough available on request. No app screenshots are published yet; the architecture above reflects the shipped structure.</em></p>
+      <a class="back" href="/projects/">← All projects</a>
+    </article>
+  </div>
+</main>
+
+<footer>
+  <p>&copy; 2026 Brad Sutton &nbsp;·&nbsp; <a href="/">bradjsutt.github.io</a> &nbsp;·&nbsp; <a href="https://github.com/BradJSutt">github.com/BradJSutt</a></p>
+</footer>
+</body>
+</html>

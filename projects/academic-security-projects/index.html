@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Academic Security Projects | Brad Sutton</title>
+<meta name="description" content="Nessus vulnerability assessment, physical security and CPTED, OSINT, Windows auditing and Python anomaly detection, wireless, Android forensics, OWASP Top 10, prompt injection and more."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/assets/docs.css"/>
+</head>
+<body>
+<nav class="top">
+  <div class="nav-in">
+    <a href="/" class="brand">Brad <b>Sutton</b></a>
+    <div class="nav-links">
+      <a href="/">Home</a>
+      <a href="/projects/">Projects</a>
+      <a href="/#skills">Skills</a>
+      <a href="https://github.com/BradJSutt" target="_blank" rel="noopener">GitHub</a>
+      <a href="mailto:bradsutt@proton.me">Email</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="crumbs"><a href="/">Home</a> / <a href="/projects/">Projects</a> / Academic Security Projects</div>
+    
+    <p class="eyebrow">Project documentation</p>
+    <h1 class="title">Academic Security Projects</h1>
+    <p class="subtitle">NSCC assessments, 2026</p>
+    <div class="tags"><span class="tag">Nessus</span><span class="tag">CPTED</span><span class="tag">OSINT</span><span class="tag">Forensics</span><span class="tag">OWASP</span><span class="tag">Auditing</span></div>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <article class="prose">
+      <p>These are applied assessments from my Cyber Security diploma at Nova Scotia Community College (Institute of Technology Campus). They are included because each demonstrates a concrete skill — and because government screening values evidence of <em>how</em> a skill was learned and applied.</p>
+<p>Each entry follows the same pattern: <strong>context → what I did → skills → outcome</strong>. Full reports are available on request where they can be shared safely.</p>
+<hr />
+<h2 id="1-vulnerability-assessment-tenable-nessus-isec-2076-november-2026">1. Vulnerability Assessment — Tenable Nessus (ISEC 2076, November 2026)</h2>
+<p><strong>Context:</strong> Two authorized lab hosts — a Windows 11 Education desktop and a Kali Linux VM running Nessus and Wazuh — scanned uncredentialed and credentialed (SMB Administrator) on 16 November 2026.</p>
+<p><strong>What I did:</strong> Built the scan methodology (Basic Network Scan, all TCP ports, safe checks), ran both scans per host, triaged findings by severity, explained CVSS v3 ratings, and wrote a report covering 12 distinct vulnerabilities with recommendations.</p>
+<p><strong>Results:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Host</th>
+<th>Scan</th>
+<th>Critical</th>
+<th>High</th>
+<th>Medium</th>
+<th>Low</th>
+<th>Info</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>172.17.19.5 (Windows desktop)</td>
+<td>Uncredentialed</td>
+<td>0</td>
+<td>0</td>
+<td>4</td>
+<td>0</td>
+<td>28</td>
+</tr>
+<tr>
+<td>172.17.19.5 (Windows desktop)</td>
+<td>Credentialed</td>
+<td>1</td>
+<td>2</td>
+<td>5</td>
+<td>0</td>
+<td>138</td>
+</tr>
+<tr>
+<td>172.17.19.15 (Kali/Nessus/Wazuh)</td>
+<td>Uncredentialed</td>
+<td>1</td>
+<td>4</td>
+<td>8</td>
+<td>0</td>
+<td>140</td>
+</tr>
+<tr>
+<td>172.17.19.15 (Kali/Nessus/Wazuh)</td>
+<td>Credentialed</td>
+<td><em>(local checks in both scans)</em></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Key finding for management: <strong>credentialed scanning mattered</strong>. The uncredentialed scan of the Windows desktop found nothing above Medium and misidentified the machine as a NetApp storage appliance; the credentialed scan correctly identified Windows 11 Education and surfaced one Critical and two High findings that were invisible from the network.</p>
+<p><strong>Skills:</strong> vulnerability management · credentialed vs uncredentialed scanning · CVSS v3 interpretation · risk communication · remediation reporting · Tenable Nessus.</p>
+<hr />
+<h2 id="2-physical-security-assessment-babcock-wilcox-fps-inc-isec-2076-october-2026">2. Physical Security Assessment — Babcock &amp; Wilcox FPS Inc. (ISEC 2076, October 2026)</h2>
+<p><strong>Context:</strong> A 41-page CPTED-informed security assessment of an industrial site at 10 Mosher Drive, Dartmouth, NS (Burnside Business Park), conducted from outside the property over multiple observational visits.</p>
+<p><strong>What I did:</strong> Documented the site, surrounding crime data and observation limitations; assessed layered protection (perimeter, access control, surveillance, alarms, lighting, communications, CPTED); then designed an upgrade plan to Fennelly's <strong>Medium Security with Category A deterrents</strong> standard.</p>
+<p><strong>Findings included:</strong> no perimeter fence, gate or boundary marker; approximately 60% of open lots outside camera coverage; roughly 80% of areas in shadow due to uneven lighting; truck dock doors shared with staff/visitor parking; reachable roof ladder; weak openings (glass doors, openable windows, a window air conditioner). Recommendations included fenced/gated perimeter, intrusion alarm reporting to a staffed remote station, credentialed access at entries, lighting and camera coverage upgrades, and site zoning (public/staff/operations).</p>
+<p><strong>Skills:</strong> physical security assessment · CPTED · threat and risk assessment · field observation discipline · evidence-based recommendations · long-form technical report writing.</p>
+<p><em>Note: the site owner did not commission this assessment; it was an academic exercise based on lawful observation from public areas.</em></p>
+<hr />
+<h2 id="3-osint-reconnaissance-assessment-megacorpone-isec-2079-september-2026">3. OSINT &amp; Reconnaissance Assessment — MegaCorpOne (ISEC 2079, September 2026)</h2>
+<p><strong>Context:</strong> A passive and active OSINT / web reconnaissance assessment for a controlled academic lab, following PTES intelligence gathering and NIST SP 800-115. Active scanning was confined to a locally hosted MegaCorpOne training site; passive intelligence came from public sources published for OSINT training.</p>
+<p><strong>What I did:</strong> Built a staff and infrastructure profile from public sources, and documented six findings with evidence and severity ratings:</p>
+<ul>
+<li><strong>F-01</strong> Staff and IT director enumeration (Low)</li>
+<li><strong>F-02</strong> Employee credentials exposed via public GitHub and social media (Critical)</li>
+<li><strong>F-03</strong> Hardcoded API key in client-side JavaScript</li>
+<li><strong>F-04</strong> Internal recipient-address disclosure</li>
+<li><strong>F-05</strong> Content age and change-log disclosure</li>
+<li><strong>F-06</strong> Sensitive file exposed via <code>robots.txt</code></li>
+</ul>
+<p>I also cracked an exposed credential file to plaintext in under a minute to demonstrate impact without authenticating to any live service.</p>
+<p><strong>Skills:</strong> OSINT methodology · search-engine and social-media enumeration · email-convention discovery · GitHub reconnaissance · web/source analysis · credential exposure analysis · PTES · NIST SP 800-115 · structured findings reporting.</p>
+<hr />
+<h2 id="4-security-auditing-windows-event-logs-python-anomaly-detection-isec-2077-octoberdecember-2026">4. Security Auditing — Windows Event Logs &amp; Python Anomaly Detection (ISEC 2077, October–December 2026)</h2>
+<p><strong>Two parts:</strong></p>
+<p><strong>Windows Event Logs (Assignment 3):</strong> Built a standalone Windows 10 Education auditing lab. Enabled audit policies via <code>gpedit.msc</code>, forced policy refresh with <code>gpupdate /force</code>, verified with <code>auditpol /get /category:*</code>, performed eight required actions, then located and explained the resulting events across six categories (e.g., 4624 logon, 4625 failed logon, 4776 credential validation failure with error <code>0xC000006A</code>, 4720 account creation, 4732 group membership change, and process/audit events). Wrote a 19-page report with screenshots and analysis.</p>
+<p><strong>Card-Key Anomaly Detection (Assignment 6):</strong> Wrote a standard-library Python program that reads a two-week tab-delimited card-key log and reports employees who carded IN without an OUT, or OUT without an IN, writing the results to <code>SUTTON_ANOMALIES.TXT</code>.</p>
+<p><strong>Skills:</strong> Windows auditing and event IDs · <code>auditpol</code> / Group Policy · log analysis · evidence capture · Python file parsing · anomaly detection · control-testing mindset (finding badge exceptions that could indicate tailgating, misuse or reader faults).</p>
+<hr />
+<h2 id="5-wireless-mobile-security-isec-2078-late-2026">5. Wireless &amp; Mobile Security (ISEC 2078, late 2026)</h2>
+<p><strong>Wireless Security Toolkit report:</strong> Compared four security-focused Linux distributions (Kali, Parrot, BlackArch, BackBox) and roughly fifteen wireless assessment tools; evaluated hardware needs, tool counts, privacy tooling, community and operational trade-offs; recommended a field toolkit.</p>
+<p><strong>WPA2 dictionary attack lab:</strong> On owned lab equipment, switched a wireless adapter into monitor mode, scanned for the lab access point (BSSID/channel), captured a WPA2 four-way handshake with <code>airodump-ng</code>, and ran an <code>aircrack-ng</code> dictionary attack with <code>rockyou.txt</code> to demonstrate why weak passphrases fail. Wrote up the method and defensive implications (strong passphrases, WPA3-SAE where possible).</p>
+<p><strong>Android forensics case ("The Leaked Bid", Case BMS-2026-031):</strong> Examined a logical extraction of a fictional employee's company Android phone to determine whether confidential tender pricing leaked. Used DB Browser for SQLite and ALEAPP to parse <code>mmssms.db</code>, <code>calllog.db</code>, <code>WifiConfigStore.xml</code>, browser/WeTransfer history, photos and app data; built a local-time timeline tying events to source files; identified a security finding in the saved Wi-Fi configuration (shared PSK / weak enterprise model) and recommended per-user credentials with WPA3-Enterprise/802.1X RADIUS; documented evidence integrity (SHA-256 hash) and limitations.</p>
+<p><strong>Skills:</strong> wireless assessment tools (monitor mode, <code>airodump-ng</code>, <code>aircrack-ng</code>) · WPA2 handshake concepts · Android forensics (ALEAPP, SQLite, timeline analysis) · chain of custody / hashing · security recommendations · forensic report writing.</p>
+<hr />
+<h2 id="6-web-security-owasp-top-102025-prompt-injection-webd2075-septemberdecember-2026">6. Web Security — OWASP Top 10:2025 &amp; Prompt Injection (WEBD2075, September–December 2026)</h2>
+<p><strong>OWASP Top 10 assignments:</strong> Researched and wrote about OWASP Top 10:2025 categories using deliberately vulnerable OWASP Juice Shop exercises:</p>
+<ul>
+<li><strong>Assignment 1 — Broken Access Control &amp; Cryptographic Failures:</strong> Explained vertical/horizontal privilege escalation and missing server-side authorization checks using the Juice Shop basket API; analysed unsalted MD5 password hashing and modern password-storage recommendations (Argon2id, bcrypt with work factor, unique salts).</li>
+<li><strong>Assignment 2 — Injection &amp; Insecure Design:</strong> Wrote a briefing on the MOVEit Transfer SQL injection breach (CVE-2023-34362), including the Cl0p ransomware impact and provincial notification of ~168,000 people; analysed insecure-design failures such as unrestricted resource booking and missing abuse-case thinking.</li>
+<li><strong>Prompt Injection presentation (14 December 2026):</strong> Designed and delivered a 22-slide briefing on prompt injection: how attacker text becomes instructions, direct vs indirect injection, data exfiltration through trusted allowlists, supply-chain impact and mitigations.</li>
+</ul>
+<p><strong>Skills:</strong> OWASP Top 10 · access-control analysis · cryptography hygiene · injection concepts · secure design and misuse cases · LLM security/prompt injection · security communication to a non-specialist audience.</p>
+<hr />
+<h2 id="7-micro-segmented-network-design-isec-2076-december-2026">7. Micro-Segmented Network Design (ISEC 2076, December 2026)</h2>
+<p><strong>What I did:</strong> Designed a router-on-a-stick micro-segmented network with a Cisco router and switch, VLANs, sub-interfaces, static addressing and standard ACLs applied outbound near each destination VLAN. Built the full addressing/port summary and verified the design in a lab with ping tests and ACL enforcement checks.</p>
+<p><strong>Outcome:</strong> Same-VLAN traffic allowed; inter-VLAN traffic permitted only where ACLs allow it; blocked flows confirmed. This mirrors the segmentation logic used in my home lab and Windshield architecture.</p>
+<p><strong>Skills:</strong> VLAN segmentation · router-on-a-stick · ACL design and placement · IP addressing · verification testing · network documentation.</p>
+<hr />
+<h2 id="8-living-off-the-land-binaries-malware-analysis-isec-2079-octobernovember-2026">8. Living-off-the-Land Binaries &amp; Malware Analysis (ISEC 2079, October–November 2026)</h2>
+<p><strong>Malware analysis report (<code>assignment2.exe</code>, October 2026):</strong> Performed static and dynamic analysis of a .NET RDP backdoor in an isolated FLARE-VM environment. Documented its behaviour: enables Remote Desktop, moves the listener from 3389 to 9711, opens a firewall rule disguised as "WindowsAutoUpdate", sets the RDP service to automatic, and writes a decoy <code>checksum.txt</code> with ASCII art while presenting misleading console steps.</p>
+<p><strong>LoLBins report (Assignment 3, November 2026):</strong> Studied Microsoft Edge DLL sideloading, payload generation, memory allocation and Control Flow Guard constraints, Wireshark/tshark TCP-stream recovery of credential data, and the defensive lessons from a simulated credential-theft scenario across Microsoft 365, Active Directory and VPN.</p>
+<p><strong>Skills:</strong> static/dynamic malware analysis · FLARE-VM · Windows services/firewall/RDP configuration · Living-off-the-Land techniques · Wireshark/tshark · ATT&amp;CK-style thinking · defensive lessons learned.</p>
+<p><strong>Note:</strong> STAGE FRIGHT (ISEC 2079 Assignment 5) is written up separately in <a href="/projects/stage-fright/"><code>stage-fright.md</code></a>. Offensive lab code and detailed build procedures are intentionally not published.</p>
+<hr />
+<h2 id="why-these-matter-to-an-employer">Why these matter to an employer</h2>
+<p>Taken together, the coursework shows more than exam answers: each item produced a working artefact — a scan report with remediation advice, a site assessment, a Python tool, a forensic timeline, an audited Windows VM, a configured network, a working exploit lab and a 37-page adversary simulation. They map directly to the federal IT streams of <strong>Infrastructure Operations</strong>, <strong>IT Security</strong> and <strong>Software Solutions</strong>.</p>
+      <a class="back" href="/projects/">← All projects</a>
+    </article>
+  </div>
+</main>
+
+<footer>
+  <p>&copy; 2026 Brad Sutton &nbsp;·&nbsp; <a href="/">bradjsutt.github.io</a> &nbsp;·&nbsp; <a href="https://github.com/BradJSutt">github.com/BradJSutt</a></p>
+</footer>
+</body>
+</html>

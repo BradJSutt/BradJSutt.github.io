@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Zero-Trust Segmented Home Lab | Brad Sutton</title>
+<meta name="description" content="A working multi-VLAN home lab on MikroTik, Cisco and Linux with least-privilege inter-VLAN policy and a NIST SP 800-53 / CSF compliance matrix."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/assets/docs.css"/>
+</head>
+<body>
+<nav class="top">
+  <div class="nav-in">
+    <a href="/" class="brand">Brad <b>Sutton</b></a>
+    <div class="nav-links">
+      <a href="/">Home</a>
+      <a href="/projects/">Projects</a>
+      <a href="/#skills">Skills</a>
+      <a href="https://github.com/BradJSutt" target="_blank" rel="noopener">GitHub</a>
+      <a href="mailto:bradsutt@proton.me">Email</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="crumbs"><a href="/">Home</a> / <a href="/projects/">Projects</a> / Zero-Trust Segmented Home Lab</div>
+    
+    <p class="eyebrow">Project documentation</p>
+    <h1 class="title">Zero-Trust Segmented Home Lab</h1>
+    <p class="subtitle">VLAN segmentation, default-deny policy and self-hosted services</p>
+    <div class="tags"><span class="tag">MikroTik</span><span class="tag">Cisco IOS</span><span class="tag">VLANs</span><span class="tag">WireGuard</span><span class="tag">NIST 800-53</span></div>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <article class="prose">
+      <p><strong>Type:</strong> Personal infrastructure, networking and security lab<br />
+<strong>Dates:</strong> 2025 – present (ongoing)<br />
+<strong>Role:</strong> Architect, builder, operator and documenter<br />
+<strong>Stack:</strong> MikroTik RouterOS · Cisco IOS · VLANs · router-on-a-stick · WireGuard · Tailscale · Linux (Mint/Debian/Ubuntu) · Fail2ban · reverse proxies · NIST SP 800-53 / NIST CSF<br />
+<strong>Public repository / documentation:</strong> <a href="https://github.com/BradJSutt/homelab-segmented-network">https://github.com/BradJSutt/homelab-segmented-network</a> · <a href="https://bradjsutt.github.io/homelab-segmented-network">https://bradjsutt.github.io/homelab-segmented-network</a></p>
+<hr />
+<h2 id="overview">Overview</h2>
+<p>A segmented, multi-VLAN home lab built to be a working model of zero-trust and least-privilege network design — and the platform on which the rest of my infrastructure and security projects run.</p>
+<p>The design uses <strong>router-on-a-stick</strong> with a MikroTik router as the Layer 3 core and a Cisco Catalyst switch providing VLAN access ports. A TP-Link managed switch provides additional VLAN ports, and the lab includes a Linux NAS/server, Windows and Linux workstations, and IoT devices.</p>
+<h2 id="vlan-design">VLAN design</h2>
+<table>
+<thead>
+<tr>
+<th>VLAN</th>
+<th>Purpose</th>
+<th>Subnet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10</td>
+<td>Trusted workstations</td>
+<td>10.10.10.0/24</td>
+</tr>
+<tr>
+<td>20</td>
+<td>NAS / servers</td>
+<td>10.10.20.0/24</td>
+</tr>
+<tr>
+<td>40</td>
+<td>IoT devices</td>
+<td>10.10.40.0/24</td>
+</tr>
+<tr>
+<td>99</td>
+<td>Management</td>
+<td>10.10.99.0/24</td>
+</tr>
+</tbody>
+</table>
+<h2 id="security-principles-implemented">Security principles implemented</h2>
+<ul>
+<li><strong>Default-deny firewall policy</strong> with explicit least-privilege allows between VLANs.</li>
+<li><strong>NAS/servers isolated</strong> from every network except the trusted workstation VLAN.</li>
+<li><strong>IoT → Internet only</strong>, preventing IoT devices from reaching workstations, the NAS or management.</li>
+<li><strong>Management VLAN restricted</strong> to a trusted management host.</li>
+<li><strong>Segmented trust boundaries</strong> rather than a flat perimeter.</li>
+<li><strong>Remote access through VPN</strong> (WireGuard and Tailscale) rather than exposing services directly to the internet.</li>
+<li><strong>Logging, monitoring and alerting</strong> on top of the lab (Windshield, below).</li>
+</ul>
+<h2 id="skill-how-it-was-used-outcome">Skill → how it was used → outcome</h2>
+<table>
+<thead>
+<tr>
+<th>Skill</th>
+<th>How it was used</th>
+<th>Outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Network design &amp; segmentation</strong></td>
+<td>Planned addressing, VLANs, router sub-interfaces, switch trunks/access ports and static routes; implemented default-deny rules and inter-VLAN exceptions.</td>
+<td>A functioning multi-VLAN lab where each zone can be reasoned about independently and lateral movement is restricted.</td>
+</tr>
+<tr>
+<td><strong>Router and firewall administration</strong></td>
+<td>Configured MikroTik RouterOS and Cisco IOS: VLAN interfaces, DHCP/DNS, NAT, firewall filter/ACL rules and validation tests.</td>
+<td>Reproducible configurations and validation evidence are published with the project.</td>
+</tr>
+<tr>
+<td><strong>Compliance mapping &amp; technical documentation</strong></td>
+<td>Produced a logical diagram, configuration files, validation steps, professional reports and a compliance matrix mapped to <strong>NIST SP 800-53</strong> controls and the <strong>NIST Cybersecurity Framework</strong>.</td>
+<td>Public, reusable documentation that a reviewer can follow from design to configuration.</td>
+</tr>
+<tr>
+<td><strong>Linux systems administration</strong></td>
+<td>Operated self-hosted communications, media and game services; used reverse proxies, TLS, Fail2ban and systemd-managed services on Linux Mint/Debian/Ubuntu.</td>
+<td>A long-running self-hosted environment for practising administration, troubleshooting, hardening and maintenance.</td>
+</tr>
+<tr>
+<td><strong>Secure remote access</strong></td>
+<td>Built access paths through reverse proxies, Tailscale and WireGuard, keeping management access on a separate trusted path.</td>
+<td>Remote administration without exposing management interfaces directly to untrusted networks.</td>
+</tr>
+<tr>
+<td><strong>Observability &amp; incident follow-through</strong></td>
+<td>Built and deployed <strong>Windshield</strong> on the host after discovering a 26-day silent backup failure.</td>
+<td>Backups, disks, SMART, security services, containers and network state are now monitored continuously with transition alerts.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-is-published">What is published</h2>
+<ul>
+<li><code>README.md</code> and <code>homelab-README.md</code> — architecture, VLANs, principles and validation.</li>
+<li><code>LogicalDiagram.md</code> and rendered zero-trust page (<code>homelab-zero-trust.html</code>).</li>
+<li><code>MikrotikACL.conf</code> and <code>NetworkYAML.yml</code> — configuration and structured network definition.</li>
+<li>Landing page at <a href="https://bradjsutt.github.io/homelab-segmented-network">https://bradjsutt.github.io/homelab-segmented-network</a>.</li>
+</ul>
+<h2 id="limitations-honest-notes">Limitations / honest notes</h2>
+<ul>
+<li>This is a home lab and portfolio project, not enterprise production infrastructure.</li>
+<li>It is a single administrative domain; the security value is in demonstrating segmentation, policy design, documentation and operational discipline.</li>
+<li>Some services and configurations change over time; the repository documents the design baseline rather than a live CMDB.</li>
+</ul>
+<h2 id="skills-demonstrated">Skills demonstrated</h2>
+<p>VLANs · router-on-a-stick · MikroTik RouterOS · Cisco IOS · firewall policy · zero-trust design · microsegmentation · DHCP/DNS · NAT · WireGuard · Tailscale · Linux administration · reverse proxies · TLS · Fail2ban · systemd · NIST SP 800-53 · NIST CSF · technical writing.</p>
+      <a class="back" href="/projects/">← All projects</a>
+    </article>
+  </div>
+</main>
+
+<footer>
+  <p>&copy; 2026 Brad Sutton &nbsp;·&nbsp; <a href="/">bradjsutt.github.io</a> &nbsp;·&nbsp; <a href="https://github.com/BradJSutt">github.com/BradJSutt</a></p>
+</footer>
+</body>
+</html>

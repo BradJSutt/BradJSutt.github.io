@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Brad Sutton | Cybersecurity &amp; Creative</title>
-<meta name="description" content="Brad Sutton, a second-year cybersecurity student, DND networking co-op, and co-founder of Atlantean Technologies, with ten years in animation and film."/>
+<title>Brad Sutton | Cybersecurity, Infrastructure &amp; Software</title>
+<meta name="description" content="Brad Sutton — final-year cybersecurity student at NSCC, DND networking co-op, and hands-on builder across IT infrastructure, security and software."/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
@@ -216,6 +216,7 @@ footer a{color:var(--violet);font-weight:500;}
       <a href="#about">About</a>
       <a href="#experience">Experience</a>
       <a href="#work">Work</a>
+      <a href="/projects/">Docs</a>
       <a href="#skills">Skills</a>
       <a href="#contact">Contact</a>
     </div>
@@ -228,11 +229,12 @@ footer a{color:var(--violet);font-weight:500;}
   <div class="bloom bloom-b"></div>
   <canvas class="hero-stars" id="heroStars"></canvas>
   <div class="wrap">
-    <span class="kicker"><span class="dot"></span>Cybersecurity student &amp; creative</span>
+    <span class="kicker"><span class="dot"></span>Final-year cybersecurity student · builder</span>
     <h1>Brad<span class="two">Sutton</span></h1>
-    <p class="lede">I secure networks and I build things people can use. Ten years designing for film taught me the rest.</p>
+    <p class="lede">I secure networks, monitor systems and build software people can actually use. Ten years designing for film taught me the rest.</p>
     <div class="hero-ctas">
       <a href="#work" class="btn btn-1">See the work</a>
+      <a href="/projects/" class="btn btn-2">Project documentation</a>
       <a href="#contact" class="btn btn-2">Get in touch</a>
     </div>
   </div>
@@ -245,7 +247,7 @@ footer a{color:var(--violet);font-weight:500;}
     <h2>The short version.</h2>
     <div class="about-grid">
       <div class="about-body">
-        <p>I'm a <strong>second-year cybersecurity student</strong> at NSCC. Most of my work sits in network engineering, zero-trust segmentation, Linux systems, and penetration testing, and I document what I build: configs, compliance mappings, and pentest-style reports.</p>
+        <p>I'm a <strong>final-year cybersecurity student</strong> at NSCC, entering my final semester. Most of my work sits in network engineering, zero-trust segmentation, Linux systems, defensive and offensive security labs, and full-stack software — and I document what I build: configs, compliance mappings, architecture decisions, case studies and assessment reports.</p>
         <p>I came to security after <strong>ten years in animation and film</strong>. For my last two years at Copernicus Studios I led six background artists on <em>Solar Opposites</em> in a remote, cloud-based pipeline. That's where I first handled encrypted client media and access-controlled file structures, well before I had the vocabulary for it.</p>
         <p>This year I'm also <strong>Student Association President</strong> for NSCC's Institute of Technology campus and CEO of <strong>Atlantean Technologies</strong>, and I still draw: character design, fantasy concepts, and posters.</p>
         <div class="chips">
@@ -278,7 +280,7 @@ footer a{color:var(--violet);font-weight:500;}
       <div>
         <div class="xp-org">Department of National Defence</div>
         <div class="xp-role">Networking co-op student, BIS networking department</div>
-        <p class="xp-desc">A summer co-op term where I set and delivered my own project goals inside the department. DND invited me back for a second term, running part-time alongside my second year.</p>
+        <p class="xp-desc">A summer co-op term where I set and delivered my own project goals inside the department. DND invited me back for a second term, running part-time alongside my studies, with a Winter 2027 work term scheduled.</p>
       </div>
     </div>
 
@@ -326,7 +328,7 @@ footer a{color:var(--violet);font-weight:500;}
   <div class="wrap">
     <p class="eyebrow">Selected work</p>
     <h2>Things I've built.</h2>
-    <p class="cosmos-lede">A segmented home lab, an exploitation framework, a healthcare platform that started at a hackathon, and a decade of illustration. Each one taught me something the last didn't.</p>
+    <p class="cosmos-lede">A live server health dashboard, a full-stack health companion, an adversary simulation, a segmented home lab, a security news platform, an exploitation lab, and a decade of illustration. Each one taught me something the last didn't.</p>
   </div>
 </section>
 
@@ -334,6 +336,70 @@ footer a{color:var(--violet);font-weight:500;}
 <section class="block" id="work">
   <div class="wrap">
     <div class="work-grid">
+
+      <a class="card" href="/projects/windshield/">
+        <span class="status">Live · Personal infrastructure</span>
+        <h3>Windshield: server health &amp; security dashboard</h3>
+        <p>A single-screen, phone-reachable dashboard for backups, disks, SMART, security, containers and networking — built after a silent 26-day backup failure. Zero-dependency Python collector, unprivileged Docker web tier behind Tailscale-only HTTPS, transition-based ntfy alerts and a read-only local-LLM question box.</p>
+        <div class="tags"><span class="t">Python (stdlib)</span><span class="t">systemd</span><span class="t">Docker</span><span class="t">Tailscale</span><span class="t">Ollama</span></div>
+        <span class="go">Read the case study →</span>
+      </a>
+
+      <a class="card" href="/projects/trellis/">
+        <span class="status">Shipped v0.1 · Personal software</span>
+        <h3>Trellis: local-first household health companion</h3>
+        <p>A TypeScript monorepo (React 19 PWA, Hono API, SQLite) that turns a real household's schedule, equipment, dietary needs and local store prices into workouts, weekly meal plans, grocery lists and progress insights. 176 Vitest tests, Playwright E2E + axe audits in CI, and a hardened Docker deployment.</p>
+        <div class="tags"><span class="t">TypeScript</span><span class="t">React 19</span><span class="t">Hono</span><span class="t">SQLite</span><span class="t">Playwright</span><span class="t">Docker</span></div>
+        <span class="go">Read the case study →</span>
+      </a>
+
+      <a class="card" href="/projects/stage-fright/">
+        <span class="status">NSCC capstone · Academic lab</span>
+        <h3>STAGE FRIGHT: adversary simulation &amp; defense</h3>
+        <p>A six-stage malware attack chain built, validated and reversed on an isolated Windows VM with Defender left on. Zero detections against a verified positive control, mapped to MITRE ATT&amp;CK, with defensive recommendations by kill-chain stage. Write-up only — no code published.</p>
+        <div class="tags"><span class="t">Adversary simulation</span><span class="t">Windows internals</span><span class="t">MITRE ATT&amp;CK</span><span class="t">Defensive validation</span></div>
+        <span class="go">Read the defensive write-up →</span>
+      </a>
+
+      <a class="card" href="/projects/cybersec-digest/">
+        <span class="status">Self-hosted · Private</span>
+        <h3>CyberSec Weekly Digest: security news platform</h3>
+        <p>A Python/Flask pipeline that turns 15 RSS feeds into a linked PDF issue, email, searchable web reader and locally narrated audio podcast. Adds cross-source dedupe, SQLite FTS5 search and an SSRF guard on every outbound fetch.</p>
+        <div class="tags"><span class="t">Python</span><span class="t">Flask</span><span class="t">SQLite FTS5</span><span class="t">PDF</span><span class="t">SSRF guard</span></div>
+        <span class="go">Read the case study →</span>
+      </a>
+
+      <a class="card" href="/projects/homelab-zero-trust/">
+        <span class="status">Ongoing · Public docs</span>
+        <h3>Segmented home lab: zero trust</h3>
+        <p>A fully segmented, multi-VLAN home lab on MikroTik, Cisco, and Linux. Default-deny firewall policy, least-privilege ACLs, NAS and IoT isolation, and a compliance matrix mapped to NIST SP 800-53 and CSF. Ships with configs and validation steps.</p>
+        <div class="tags"><span class="t">MikroTik RouterOS</span><span class="t">Cisco IOS</span><span class="t">VLAN</span><span class="t">Zero trust</span><span class="t">NIST 800-53</span><span class="t">WireGuard</span></div>
+        <span class="go">Read the case study →</span>
+      </a>
+
+      <a class="card" href="/projects/bandito-framework/">
+        <span class="status">Authorized labs only</span>
+        <h3>Bandito: modular exploitation framework</h3>
+        <p>A Metasploit-inspired Python framework with use / set / run CLI, automatic module discovery, DVWA login and CSRF handling, SQL injection with hash cracking, reflected and stored XSS, and a guided buffer-overflow workflow. Built and run only against isolated lab targets.</p>
+        <div class="tags"><span class="t">Python</span><span class="t">DVWA</span><span class="t">XSS</span><span class="t">SQLi</span><span class="t">Buffer overflow</span></div>
+        <span class="go">Read the case study →</span>
+      </a>
+
+      <a class="card" href="/projects/academic-security-projects/">
+        <span class="status">Coursework 2026</span>
+        <h3>Academic security projects</h3>
+        <p>Nessus vulnerability assessment, physical security and CPTED, OSINT and reconnaissance, Windows Event Log auditing plus a Python anomaly detector, wireless and Android forensics, OWASP Top 10, prompt injection, micro-segmentation, and malware/LoLBins analysis.</p>
+        <div class="tags"><span class="t">Nessus</span><span class="t">CPTED</span><span class="t">OSINT</span><span class="t">Forensics</span><span class="t">OWASP</span><span class="t">Auditing</span></div>
+        <span class="go">Explore the projects →</span>
+      </a>
+
+      <a class="card" href="https://www.artstation.com/brads" target="_blank" rel="noopener">
+        <span class="status">Ongoing</span>
+        <h3>Art &amp; creative portfolio</h3>
+        <p>Digital illustration, character design, and fantasy concept art, including D&amp;D and MTG-inspired pieces, professional posters, and prints. The decade that trained the eye I bring to everything else.</p>
+        <div class="tags"><span class="t">Illustration</span><span class="t">Character design</span><span class="t">Photoshop</span><span class="t">Fantasy art</span></div>
+        <span class="go">View on ArtStation →</span>
+      </a>
 
       <a class="card feature" href="https://www.atlas-health.ca" target="_blank" rel="noopener">
         <div class="feature-top">
@@ -351,38 +417,8 @@ footer a{color:var(--violet);font-weight:500;}
         <span class="go">View the ATLAS demo →</span>
       </a>
 
-      <a class="card" href="https://bradjsutt.github.io/homelab-segmented-network" target="_blank" rel="noopener">
-        <span class="status">Complete</span>
-        <h3>Segmented home lab: zero trust</h3>
-        <p>A fully segmented, multi-VLAN home lab on MikroTik, Cisco, and Linux. Default-deny firewall policy, NAS and IoT isolation, and a compliance matrix mapped to NIST 800-53 and CSF. Ships with professional PDF reports and complete configs.</p>
-        <div class="tags"><span class="t">MikroTik RouterOS</span><span class="t">Cisco IOS</span><span class="t">VLAN</span><span class="t">Zero trust</span><span class="t">NIST 800-53</span><span class="t">WireGuard</span></div>
-        <span class="go">Read the writeup →</span>
-      </a>
-
-      <a class="card" href="https://bradjsutt.github.io/bandito-framework" target="_blank" rel="noopener">
-        <span class="status">Active</span>
-        <h3>Bandito: modular exploitation framework</h3>
-        <p>A Metasploit-inspired framework with a use / set / run CLI: automatic login and CSRF handling, command injection to interactive shell, webshell and reverse shell upload, XSS generation, SQL injection with hash cracking, and a guided buffer-overflow chain from fuzzing to Meterpreter. Built and run only against DVWA in an isolated lab I own.</p>
-        <div class="tags"><span class="t">Python</span><span class="t">DVWA</span><span class="t">Command injection</span><span class="t">XSS</span><span class="t">SQLi</span><span class="t">Buffer overflow</span></div>
-        <span class="go">View the writeup →</span>
-      </a>
-
-      <div class="card">
-        <span class="status">Coursework</span>
-        <h3>Active Directory attack &amp; detection labs</h3>
-        <p>Attack chains against a Windows domain: LLMNR poisoning, Kerberoasting, and Pass-the-Hash, plus BloodHound enumeration of the domain and privilege escalation labs. On the defensive side, a Suricata IDS deployment. Written up as pentest-style reports.</p>
-        <div class="tags"><span class="t">Active Directory</span><span class="t">Kerberoasting</span><span class="t">LLMNR</span><span class="t">Pass-the-Hash</span><span class="t">BloodHound</span><span class="t">Suricata IDS</span></div>
-      </div>
-
-      <a class="card" href="https://www.artstation.com/brads" target="_blank" rel="noopener">
-        <span class="status">Ongoing</span>
-        <h3>Art &amp; creative portfolio</h3>
-        <p>Digital illustration, character design, and fantasy concept art, including D&amp;D and MTG-inspired pieces, professional posters, and prints. The decade that trained the eye I bring to everything else.</p>
-        <div class="tags"><span class="t">Illustration</span><span class="t">Character design</span><span class="t">Photoshop</span><span class="t">Fantasy art</span></div>
-        <span class="go">View on ArtStation →</span>
-      </a>
-
     </div>
+    <p style="text-align:center;margin-top:1.8rem;"><a class="btn btn-1" href="/projects/">Browse all project documentation →</a></p>
   </div>
 </section>
 
@@ -395,39 +431,42 @@ footer a{color:var(--violet);font-weight:500;}
       <div class="sk">
         <h3>Security &amp; networking</h3>
         <ul>
-          <li>VLANs, routing, NAT, firewalling</li>
-          <li>Cisco IOS, MikroTik RouterOS, VyOS</li>
-          <li>Network segmentation (zero trust)</li>
-          <li>Threat modelling (STRIDE, kill chain)</li>
-          <li>Wireshark, WireGuard, Tailscale</li>
-          <li>Nmap, Nessus, Gobuster</li>
-          <li>BloodHound, Hashcat, Suricata IDS</li>
-          <li>Active Directory, Windows Server</li>
+          <li>VLANs, routing, NAT, firewalling, micro-segmentation</li>
+          <li>Cisco IOS, MikroTik RouterOS, VyOS, router-on-a-stick</li>
+          <li>Zero-trust design, default-deny policy, ACLs</li>
+          <li>Nessus, Nmap, Gobuster, BloodHound, Hashcat, Burp Suite</li>
+          <li>Suricata IDS, ELK/SIEM concepts, NetFlow, Wireshark</li>
+          <li>Windows Event Logs, auditing and log analysis</li>
+          <li>Malware analysis, OSINT, adversary simulation, forensics</li>
+          <li>MITRE ATT&amp;CK, NIST SP 800-53 / CSF / 800-115, CVSS, OWASP Top 10</li>
+          <li>WireGuard, Tailscale, Fail2ban, UFW, Active Directory (lab)</li>
         </ul>
       </div>
       <div class="sk">
         <h3>Programming &amp; systems</h3>
         <ul>
-          <li>Python, Bash</li>
-          <li>SQL, MySQL</li>
-          <li>Linux (Mint, Debian, Ubuntu, Kali)</li>
-          <li>VMware Workstation</li>
-          <li>Git &amp; GitHub</li>
-          <li>Ansible, Containerlab</li>
-          <li>Cloudflare Tunnel, Traefik, Dokploy</li>
-          <li>Vue, Vite</li>
+          <li>Python (stdlib, Flask, automation) · TypeScript / JavaScript</li>
+          <li>Bash · PowerShell · SQL (SQLite, MySQL) · C (foundational) · C# / .NET (academic)</li>
+          <li>React 19, Vite, Tailwind, Hono, Zod, Drizzle ORM</li>
+          <li>SQLite FTS5, REST APIs, HTML/CSS, Jinja2</li>
+          <li>Linux (Mint, Debian, Ubuntu, Kali, Parrot) &amp; Windows administration</li>
+          <li>systemd, Docker &amp; Compose, reverse proxies, TLS, backups</li>
+          <li>VMware Workstation, Ansible, Containerlab</li>
+          <li>Git &amp; GitHub, GitHub Actions CI, Vitest, Playwright, Biome</li>
         </ul>
       </div>
       <div class="sk">
-        <h3>Creative &amp; soft skills</h3>
+        <h3>Documentation &amp; professional</h3>
         <ul>
-          <li>Adobe Photoshop</li>
-          <li>Graphic design &amp; layout</li>
-          <li>Documentation &amp; technical writing</li>
-          <li>Team leadership</li>
-          <li>Attention to detail</li>
-          <li>Digital illustration</li>
-          <li>Character &amp; concept design</li>
+          <li>Technical reports with executive summaries</li>
+          <li>Architecture decision records, runbooks, READMEs</li>
+          <li>Compliance matrices and evidence tables</li>
+          <li>Team leadership (six artists, remote production)</li>
+          <li>Client-media confidentiality and access controls</li>
+          <li>Stakeholder communication and student advocacy</li>
+          <li>AI-assisted development, used transparently</li>
+          <li>Local LLMs (Ollama), prompt-injection awareness</li>
+          <li>Adobe Photoshop, illustration and concept design</li>
         </ul>
       </div>
     </div>
@@ -440,7 +479,7 @@ footer a{color:var(--violet);font-weight:500;}
   <div class="wrap">
     <p class="eyebrow">Get in touch</p>
     <div class="contact-h">Let's talk <em>security,</em><br>creativity, or both.</div>
-    <p class="contact-sub">Open to co-op placements, entry-level security roles, freelance creative work, and conversations about home labs and art.</p>
+    <p class="contact-sub">Open to entry-level IT infrastructure, security and software roles, co-op placements, freelance creative work, and conversations about home labs and art.</p>
     <div class="links">
       <a class="link primary" href="mailto:bradsutt@proton.me">Email me</a>
       <a class="link" href="https://www.linkedin.com/in/brad-sutton-135105a7" target="_blank" rel="noopener">LinkedIn</a>
