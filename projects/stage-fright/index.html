@@ -4,7 +4,7 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>STAGE FRIGHT | Brad Sutton</title>
-<meta name="description" content="An end-to-end malware attack chain built, validated and reversed on an isolated lab VM — with zero detections against an active Defender baseline, mapped to MITRE ATT&amp;CK."/>
+<meta name="description" content="An end-to-end malware attack chain built, validated and reversed on an isolated lab VM, with zero detections against an active Defender baseline, mapped to MITRE ATT&amp;CK."/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
@@ -37,7 +37,7 @@
 <main>
   <div class="wrap">
     <article class="prose">
-      <p><strong>Type:</strong> Academic security project — NSCC ISEC 2079, <em>Evolving Tech and Threats</em> (Assignment 5 capstone; builds on Assignments 3–4)<br />
+      <p><strong>Type:</strong> Academic security project, NSCC ISEC 2079, <em>Evolving Tech and Threats</em> (Assignment 5 capstone; builds on Assignments 3–4)<br />
 <strong>Date:</strong> 11 December 2026<br />
 <strong>Role:</strong> Author, builder, operator and reporter<br />
 <strong>Stack:</strong> C# / .NET 6 · Python standard library · SQLite · PowerShell · NSIS · Microsoft Defender · MITRE ATT&amp;CK<br />
@@ -45,15 +45,15 @@
 <strong>Code:</strong> <strong>Not published.</strong> This page is a public discussion of what the project did and what it taught; it deliberately contains no exploit code, payloads or step-by-step build instructions.</p>
 <hr />
 <h2 id="purpose">Purpose</h2>
-<p>STAGE FRIGHT was an end-to-end adversary simulation against an isolated Windows 10/11 "content creator" workstation. The objective was to <strong>construct a complete attack chain, prove every stage actually works, and then reverse every change</strong> — while mapping each stage to MITRE ATT&amp;CK and turning the results into defensive recommendations.</p>
+<p>STAGE FRIGHT was an end-to-end adversary simulation against an isolated Windows 10/11 "content creator" workstation. The objective was to <strong>construct a complete attack chain, prove every stage actually works, and then reverse every change</strong>, mapping each stage to MITRE ATT&amp;CK and turning the results into defensive recommendations.</p>
 <p>Everything ran on <strong>two virtual machines on a host-only network</strong> with no bridged adapter, no public IP and no route to the internet. No real credentials, real user files, real recordings or third-party systems were involved.</p>
 <h2 id="the-scenario">The scenario</h2>
-<p>A creator is sent a trojanized installer for OBS Studio (a popular streaming/recording tool). They run it with administrator rights — OBS requires that anyway. The genuine OBS installs and opens normally. In the background, a simulated implant begins checking in with a command-and-control server on the lab network.</p>
+<p>A creator is sent a trojanized installer for OBS Studio (a popular streaming/recording tool). They run it with administrator rights, which OBS requires anyway. The genuine OBS installs and opens normally. In the background, a simulated implant begins checking in with a command-and-control server on the lab network.</p>
 <p>The simulated adversary then walks through <strong>three impact acts</strong>:</p>
 <ol>
-<li><strong>Confidentiality — quiet collection:</strong> synthetic credential files are identified and extracted by field name rather than bulk copying; synthetic bcrypt hashes are cracked offline, and a stolen key is reused against a simulated streaming platform.</li>
-<li><strong>Integrity — broadcast tampering:</strong> using the stolen key, the account posts to the simulated stream as the victim, after which the key is revoked to lock the legitimate owner out.</li>
-<li><strong>Availability — reversible encryption:</strong> 100 synthetic lab files across six folders are encrypted and a lock screen is shown; a freshly generated key is escrowed so the operation can be reversed.</li>
+<li><strong>Confidentiality (quiet collection):</strong> synthetic credential files are identified and extracted by field name rather than bulk copying; synthetic bcrypt hashes are cracked offline, and a stolen key is reused against a simulated streaming platform.</li>
+<li><strong>Integrity (broadcast tampering):</strong> using the stolen key, the account posts to the simulated stream as the victim, after which the key is revoked to lock the legitimate owner out.</li>
+<li><strong>Availability (reversible encryption):</strong> 100 synthetic lab files across six folders are encrypted and a lock screen is shown; a freshly generated key is escrowed so the operation can be reversed.</li>
 </ol>
 <p>Every effect was designed to be undone, and was undone.</p>
 <h2 id="what-was-built-high-level">What was built (high level)</h2>
@@ -101,7 +101,7 @@
 <h2 id="safety-controls-non-negotiable-design-requirements">Safety controls (non-negotiable design requirements)</h2>
 <ul>
 <li><strong>Lab marker gate:</strong> the implant refuses to act unless a specific marker file exists. Outside the lab it performs no actions, writes no logs and makes no network connections.</li>
-<li><strong>Network allowlist:</strong> refuses to contact any destination that is not loopback or private address space unless an explicit override is set — the simulator cannot reach the internet by accident.</li>
+<li><strong>Network allowlist:</strong> refuses to contact any destination that is not loopback or private address space unless an explicit override is set, so the simulator cannot reach the internet by accident.</li>
 <li><strong>Snapshot and teardown:</strong> a clean VM snapshot preceded each run, with a <code>clean-slate.ps1</code> teardown script afterwards.</li>
 <li><strong>No real targets:</strong> synthetic credentials and a fake streaming service; no real browser password stores, DPAPI blobs, LSASS memory, saved Wi-Fi keys, webcam, microphone or screen capture.</li>
 <li><strong>Defender left on:</strong> Microsoft Defender remained enabled during testing and grading.</li>
@@ -195,9 +195,9 @@
 </tr>
 </tbody>
 </table>
-<p><strong>On the Defender result:</strong> an empty detection log is ambiguous on its own — a disabled antivirus produces the same result. Before trusting the zero, I proved Defender was actually running by submitting an EICAR test string and downloading Mimikatz during the demo; Defender flagged both. Only then was the zero-detection result meaningful.</p>
+<p><strong>On the Defender result:</strong> an empty detection log is ambiguous on its own: a disabled antivirus produces the same result. Before trusting the zero, I proved Defender was actually running by submitting an EICAR test string and downloading Mimikatz during the demo; Defender flagged both. Only then was the zero-detection result meaningful.</p>
 <h2 id="mitre-attck-coverage">MITRE ATT&amp;CK coverage</h2>
-<p>The report maps implemented and demonstrated techniques across Execution, Persistence, Defense Evasion, Credential Access and Command &amp; Control — including:</p>
+<p>The report maps implemented and demonstrated techniques across Execution, Persistence, Defense Evasion, Credential Access and Command &amp; Control, including:</p>
 <ul>
 <li><strong>T1204.002</strong> User Execution: Malicious File</li>
 <li><strong>T1053.005</strong> Scheduled Task/Job: Scheduled Task</li>
@@ -229,7 +229,7 @@
 <tr>
 <td><strong>Execution</strong></td>
 <td>AMSI or ETW being patched or disabled; a program writing many small files and then reading them back.</td>
-<td>Alert on attempts to modify defensive interfaces — the attempt itself is a strong signal even if it succeeds.</td>
+<td>Alert on attempts to modify defensive interfaces: the attempt itself is a strong signal even if it succeeds.</td>
 </tr>
 <tr>
 <td><strong>Persistence</strong></td>
@@ -305,7 +305,7 @@
 <li>The full report and code are kept private to prevent misuse.</li>
 </ul>
 <hr />
-<p><em>Full technical report available to instructors and authorized reviewers on request. Code is not published. This public write-up is a discussion of method, safety design and defensive lessons — not a build guide.</em></p>
+<p><em>Full technical report available to instructors and authorized reviewers on request. Code is not published. This public write-up is a discussion of method, safety design and defensive lessons, not a build guide.</em></p>
       <a class="back" href="/projects/">← All projects</a>
     </article>
   </div>

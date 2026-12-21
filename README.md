@@ -4,9 +4,9 @@ Portfolio and project documentation for Brad Sutton: `https://bradjsutt.github.i
 
 ## Structure
 
-- `index.html` — the landing page (single file, inline CSS/JS).
-- `projects/` — generated project documentation pages:
-  - `/projects/` — index
+- `index.html`: the landing page (single file, inline CSS/JS).
+- `projects/`: generated project documentation pages:
+  - `/projects/`: index
   - `/projects/windshield/`
   - `/projects/trellis/`
   - `/projects/stage-fright/`
@@ -14,8 +14,8 @@ Portfolio and project documentation for Brad Sutton: `https://bradjsutt.github.i
   - `/projects/cybersec-digest/`
   - `/projects/bandito-framework/`
   - `/projects/academic-security-projects/`
-- `assets/docs.css` — shared stylesheet for documentation pages.
-- `build_site.py` — regenerates `projects/` and `assets/docs.css` from `../projects/*.md`.
+- `assets/docs.css`: shared stylesheet for documentation pages.
+- `build_site.py`: regenerates `projects/` and `assets/docs.css` from `../projects/*.md`.
 
 ## Build
 

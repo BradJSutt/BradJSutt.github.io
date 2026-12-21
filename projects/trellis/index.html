@@ -41,7 +41,7 @@
 <strong>Dates:</strong> 19 December 2026 (v0.1, eight documented delivery sessions); handoff documentation 21 December 2026<br />
 <strong>Role:</strong> Product owner, requirements and design decisions, QA and operator<br />
 <strong>Stack:</strong> TypeScript monorepo (npm workspaces) · React 19 + Vite 8 PWA · Hono 5 on Node · Drizzle ORM + SQLite (WAL) · Zod 4 · Vitest · Playwright · Biome · Docker · Tailscale<br />
-<strong>Repository:</strong> Private — code walkthrough available on request</p>
+<strong>Repository:</strong> Private; code walkthrough available on request</p>
 <hr />
 <h2 id="the-problem">The problem</h2>
 <p>Most fitness apps keep four things separate: <strong>the week you actually have, the meals you actually cook, what those groceries cost at your local stores, and whether any of it is working.</strong> Trellis connects them in one private, local-first web app for a two-person household.</p>
@@ -62,13 +62,13 @@
 └───────────────────────────────┬───────────────────────────────────┘
                                 │ shared Zod contracts (@trellis/shared)
 ┌───────────────────────────────▼───────────────────────────────────┐
-│ apps/api — Hono 5 on Node 26                                      │
+│ apps/api - Hono 5 on Node 26                                      │
 │ routes → services → Drizzle ORM → SQLite (WAL) · 8 migrations      │
 │ optional passcode auth · exports/backup/restore                    │
 └───────────────────────────────┬───────────────────────────────────┘
                                 │
 ┌───────────────────────────────▼───────────────────────────────────┐
-│ packages/shared — pure domain logic (no Node/DOM imports)         │
+│ packages/shared - pure domain logic (no Node/DOM imports)         │
 │ generator · routine importer · meal planner · market · insights    │
 └────────────────────────────────────────────────────────────────────┘
        One multi-stage, non-root Docker container → 127.0.0.1:8790
@@ -159,7 +159,7 @@
 <li>Public demo deployment with synthetic data.</li>
 </ul>
 <hr />
-<p><em>Private repository — walkthrough available on request. No app screenshots are published yet; the architecture above reflects the shipped structure.</em></p>
+<p><em>Private repository: walkthrough available on request. No app screenshots are published yet; the architecture above reflects the shipped structure.</em></p>
       <a class="back" href="/projects/">← All projects</a>
     </article>
   </div>

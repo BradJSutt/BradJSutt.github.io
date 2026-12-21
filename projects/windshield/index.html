@@ -4,7 +4,7 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Windshield | Brad Sutton</title>
-<meta name="description" content="A single-screen, phone-reachable dashboard for backups, disks, SMART, security, containers and networking — built after a silent 26-day backup failure."/>
+<meta name="description" content="A single-screen, phone-reachable dashboard for backups, disks, SMART, security, containers and networking, built after a silent 26-day backup failure."/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
@@ -41,12 +41,12 @@
 <strong>Dates:</strong> 18–19 December 2026 (built in one overnight session); maintenance and handoff documentation 21 December 2026<br />
 <strong>Role:</strong> Project owner, requirements, incident knowledge and operator<br />
 <strong>Stack:</strong> Python 3.12 (standard library only) · vanilla JavaScript/HTML · systemd · Docker · Tailscale Serve · ntfy · Ollama (local LLM)<br />
-<strong>Repository:</strong> Private — guided walkthrough and code review available on request</p>
+<strong>Repository:</strong> Private; guided walkthrough and code review available on request</p>
 <hr />
 <h2 id="the-problem">The problem</h2>
 <p>Nightly restic backups had been <strong>silently failing for 26 days</strong> (22 November – 16 December 2026). Cron ran every night and appeared healthy, but every run failed with <code>backup-critical.sh: not found</code>. The backup script lived inside an ecryptfs-encrypted home directory that is not mounted when no one is logged in.</p>
 <p>A second failure was hiding behind the first: Docker's <code>-v</code> flag silently creates an empty directory when a bind-mount source is missing. The backup could therefore have reported success while copying nothing at all.</p>
-<p>Windshield was built to answer one question from a phone: <strong>what state is my server in right now — and can I trust it?</strong></p>
+<p>Windshield was built to answer one question from a phone: <strong>what state is my server in right now, and can I trust it?</strong></p>
 <h2 id="what-it-does">What it does</h2>
 <ul>
 <li><strong>Eight severity-coded panels:</strong> Backups, System, Disks, Drive Health (SMART), Security, Containers, Network and Inventory.</li>
@@ -59,7 +59,7 @@
 <h2 id="architecture">Architecture</h2>
 <pre><code>┌──────────────────────────────────────────────┐
 │ root-owned systemd timer (every 60 s)        │
-│ collector.py — no listening socket           │
+│ collector.py - no listening socket           │
 │  ├─ system   ├─ disks   ├─ SMART   ├─ backup │
 │  └─ security ├─ containers └─ network        │
 └──────────────────────┬───────────────────────┘
@@ -163,7 +163,7 @@
 <li>Add a phone-width screenshot for the portfolio (after redacting host-specific data).</li>
 </ul>
 <hr />
-<p><em>Private repository — code walkthrough and demo available on request. Screenshot contains host-specific data and is not published here.</em></p>
+<p><em>Private repository: code walkthrough and demo available on request. Screenshot contains host-specific data and is not published here.</em></p>
       <a class="back" href="/projects/">← All projects</a>
     </article>
   </div>
