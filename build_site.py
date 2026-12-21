@@ -49,6 +49,9 @@ PROJECTS = [
         "tags": ["Adversary simulation", "Windows internals", "ATT&CK", "Defensive validation", "Academic lab"],
         "accent": "security",
         "badge": "Academic · code not published",
+        "reports": [
+            ("STAGE FRIGHT: Public Release (sanitized PDF)", "/projects/reports/stage-fright-public-release.pdf", "5 pages · PDF"),
+        ],
     },
     {
         "slug": "homelab-zero-trust",
@@ -86,7 +89,21 @@ PROJECTS = [
         "blurb": "Nessus vulnerability assessment, physical security and CPTED, OSINT, Windows auditing and Python anomaly detection, wireless, Android forensics, OWASP Top 10, prompt injection and more.",
         "tags": ["Nessus", "CPTED", "OSINT", "Forensics", "OWASP", "Auditing"],
         "accent": "security",
+        "reports": [
+            ("OSINT & Reconnaissance: Public Release", "/projects/reports/isec2079-osint-public-release.pdf", "3 pages · PDF"),
+            ("Malware Analysis: Public Release", "/projects/reports/isec2079-malware-analysis-public-release.pdf", "3 pages · PDF"),
+            ("Nessus Vulnerability Assessment: Public Release", "/projects/reports/isec2076-nessus-public-release.pdf", "3 pages · PDF"),
+            ("Android Forensics: Public Release", "/projects/reports/isec2078-android-forensics-public-release.pdf", "3 pages · PDF"),
+        ],
     },
+]
+
+REPORT_LIBRARY = [
+    ("STAGE FRIGHT: Adversary Simulation", "ISEC 2079 · sanitized public release", "/projects/reports/stage-fright-public-release.pdf", "5 pages"),
+    ("OSINT & Reconnaissance Assessment", "ISEC 2079 · sanitized public release", "/projects/reports/isec2079-osint-public-release.pdf", "3 pages"),
+    ("Malware Analysis: assignment2.exe", "ISEC 2079 · sanitized public release", "/projects/reports/isec2079-malware-analysis-public-release.pdf", "3 pages"),
+    ("Nessus Vulnerability Assessment", "ISEC 2076 · sanitized public release", "/projects/reports/isec2076-nessus-public-release.pdf", "3 pages"),
+    ("The Leaked Bid: Android Forensics", "ISEC 2078 · sanitized public release", "/projects/reports/isec2078-android-forensics-public-release.pdf", "3 pages"),
 ]
 
 DOCS_CSS = r"""
@@ -138,6 +155,20 @@ main{padding:2.4rem 0 3.6rem;}
 .prose td{padding:.6rem .7rem;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-2);}
 .prose tr:last-child td{border-bottom:none;}
 .back{display:inline-block;margin-top:2.4rem;font-weight:600;text-decoration:none;color:var(--violet);}
+.report-bar{display:flex;flex-wrap:wrap;gap:.55rem;align-items:center;margin-top:1.25rem;}
+.report-bar-label{font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin-right:.15rem;}
+.download-btn{display:inline-flex;align-items:baseline;gap:.45rem;font-size:.88rem;font-weight:600;color:#fff;background:var(--violet);padding:.5rem .95rem;border-radius:999px;text-decoration:none;box-shadow:0 6px 16px rgba(91,46,184,.22);transition:transform .16s,background .2s,box-shadow .2s;}
+.download-btn:hover{background:#4b22a0;color:#fff;transform:translateY(-1px);box-shadow:0 9px 20px rgba(91,46,184,.3);}
+.download-btn .meta{font-weight:400;font-size:.76rem;opacity:.82;}
+.report-library{margin-top:2.6rem;padding-top:1.6rem;border-top:1px solid var(--line);}
+.report-library h2{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:1.5rem;margin:0 0 .35rem;color:var(--ink);}
+.report-library p{color:var(--ink-2);font-size:.95rem;max-width:70ch;margin:0 0 1rem;}
+.report-grid{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;}
+.report-card{display:flex;justify-content:space-between;align-items:center;gap:1rem;background:#fff;border:1px solid var(--line);border-radius:12px;padding:.85rem 1rem;text-decoration:none;transition:border-color .2s,transform .16s,box-shadow .2s;}
+.report-card:hover{border-color:rgba(138,84,224,.45);transform:translateY(-2px);box-shadow:0 10px 22px rgba(33,26,43,.07);}
+.report-card strong{display:block;color:var(--ink);font-size:.94rem;line-height:1.3;}
+.report-card span{color:var(--ink-3);font-size:.79rem;}
+.report-card .pdf{color:var(--violet);font-weight:700;font-size:.78rem;white-space:nowrap;}
 footer{border-top:1px solid var(--line);padding:1.8rem 1.6rem;text-align:center;color:var(--ink-3);font-size:.86rem;}
 footer a{color:var(--violet);font-weight:500;}
 /* Project index */
@@ -207,6 +238,13 @@ def build_project(project: dict) -> None:
     content = md_to_html(text)
     badge = f'<div class="badge">{html.escape(project["badge"])}</div>' if project.get("badge") else ""
     tags = "".join(f'<span class="tag">{html.escape(t)}</span>' for t in project["tags"])
+    reports_html = ""
+    if project.get("reports"):
+        buttons = "".join(
+            f'<a class="download-btn" href="{html.escape(href)}" target="_blank" rel="noopener">{html.escape(label)} <span class="meta">{html.escape(meta)}</span></a>'
+            for label, href, meta in project["reports"]
+        )
+        reports_html = f'<div class="report-bar"><span class="report-bar-label">Public report</span>{buttons}</div>'
     body = f"""
 <header class="hero">
   <div class="wrap">
@@ -216,6 +254,7 @@ def build_project(project: dict) -> None:
     <h1 class="title">{html.escape(project['title'])}</h1>
     <p class="subtitle">{html.escape(project['subtitle'])}</p>
     <div class="tags">{tags}</div>
+    {reports_html}
   </div>
 </header>
 <main>
@@ -244,6 +283,10 @@ def build_index() -> None:
       <div class="tags">{''.join(f'<span class="tag">{html.escape(t)}</span>' for t in p['tags'])}</div>
       <span class="more">Read the case study →</span>
     </a>""")
+    report_cards = "".join(
+        f'<a class="report-card" href="{html.escape(href)}" target="_blank" rel="noopener"><span><strong>{html.escape(title)}</strong><span>{html.escape(meta)}</span></span><span class="pdf">PDF · {html.escape(pages)}</span></a>'
+        for title, meta, href, pages in REPORT_LIBRARY
+    )
     body = f"""
 <header class="hero">
   <div class="wrap">
@@ -257,7 +300,12 @@ def build_index() -> None:
   <div class="wrap">
     <div class="cards">{''.join(cards)}
     </div>
-    <p style="color:var(--ink-3);font-size:.9rem;">Some repositories are private. Guided code walkthroughs and additional reports are available on request via <a href="mailto:bradsutt@proton.me">email</a>.</p>
+    <div class="report-library">
+      <h2>Public report library</h2>
+      <p>Sanitized public editions of selected academic submissions. Credentials, host identifiers, raw evidence screenshots, code and sensitive operational detail have been removed; raw submissions remain private.</p>
+      <div class="report-grid">{report_cards}</div>
+    </div>
+    <p style="color:var(--ink-3);font-size:.9rem;margin-top:1.4rem;">Some repositories are private. Guided code walkthroughs and additional reports are available on request via <a href="mailto:bradsutt@proton.me">email</a>.</p>
   </div>
 </main>
 """

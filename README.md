@@ -6,7 +6,7 @@ Portfolio and project documentation for Brad Sutton: `https://bradjsutt.github.i
 
 - `index.html`: the landing page (single file, inline CSS/JS).
 - `projects/`: generated project documentation pages:
-  - `/projects/`: index
+  - `/projects/`: index, including the public report library
   - `/projects/windshield/`
   - `/projects/trellis/`
   - `/projects/stage-fright/`
@@ -14,8 +14,10 @@ Portfolio and project documentation for Brad Sutton: `https://bradjsutt.github.i
   - `/projects/cybersec-digest/`
   - `/projects/bandito-framework/`
   - `/projects/academic-security-projects/`
+- `projects/reports/`: five sanitized public-release PDFs (STAGE FRIGHT, OSINT, Malware Analysis, Nessus, Android Forensics)
 - `assets/docs.css`: shared stylesheet for documentation pages.
 - `build_site.py`: regenerates `projects/` and `assets/docs.css` from `../projects/*.md`.
+- `build_reports.py`: regenerates the sanitized public-release PDFs in `projects/reports/`.
 
 ## Build
 
