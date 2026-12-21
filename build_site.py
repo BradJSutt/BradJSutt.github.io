@@ -27,7 +27,7 @@ PROJECTS = [
         "file": "windshield.md",
         "title": "Windshield",
         "subtitle": "Self-hosted server health & security dashboard",
-        "blurb": "A single-screen, phone-reachable dashboard for backups, disks, SMART, security, containers and networking, built after a silent 26-day backup failure.",
+        "blurb": "The dashboard I built after my nightly backups failed silently for 26 days. One page for backups, disks, SMART, security, containers and the network.",
         "tags": ["Python (stdlib)", "systemd", "Docker", "Tailscale", "ntfy", "Local LLM"],
         "accent": "infra",
     },
@@ -36,7 +36,7 @@ PROJECTS = [
         "file": "trellis.md",
         "title": "Trellis",
         "subtitle": "Local-first household health companion",
-        "blurb": "A full-stack TypeScript PWA that connects schedule-aware workouts, weekly meal plans, honestly-priced grocery lists and progress insights.",
+        "blurb": "An app for our household: workout plans, weekly meals, priced grocery lists and progress trends, in one local-first TypeScript app.",
         "tags": ["TypeScript", "React 19", "Hono", "SQLite", "Playwright", "Docker"],
         "accent": "software",
     },
@@ -45,7 +45,7 @@ PROJECTS = [
         "file": "stage-fright.md",
         "title": "STAGE FRIGHT",
         "subtitle": "Adversary simulation & defensive validation",
-        "blurb": "An end-to-end malware attack chain built, validated and reversed on an isolated lab VM, with zero detections against an active Defender baseline, mapped to MITRE ATT&CK.",
+        "blurb": "My ISEC 2079 capstone: a full simulated malware chain, run on isolated VMs with Defender on, then reversed. Zero detections for my files, with positive controls to prove it.",
         "tags": ["Adversary simulation", "Windows internals", "ATT&CK", "Defensive validation", "Academic lab"],
         "accent": "security",
         "badge": "Academic · code not published",
@@ -58,7 +58,7 @@ PROJECTS = [
         "file": "homelab-zero-trust.md",
         "title": "Zero-Trust Segmented Home Lab",
         "subtitle": "VLAN segmentation, default-deny policy and self-hosted services",
-        "blurb": "A working multi-VLAN home lab on MikroTik, Cisco and Linux with least-privilege inter-VLAN policy and a NIST SP 800-53 / CSF compliance matrix.",
+        "blurb": "My segmented home network on MikroTik, Cisco and Linux: default-deny between VLANs, IoT and NAS isolated, and the configs and NIST mapping published.",
         "tags": ["MikroTik", "Cisco IOS", "VLANs", "WireGuard", "NIST 800-53"],
         "accent": "infra",
     },
@@ -67,7 +67,7 @@ PROJECTS = [
         "file": "cybersec-digest.md",
         "title": "CyberSec Weekly Digest",
         "subtitle": "Self-hosted security news platform",
-        "blurb": "A locally hosted pipeline that turns 15 RSS feeds into a PDF issue, email, searchable web reader and narrated audio podcast, with an SSRF guard on every fetch.",
+        "blurb": "A weekly security news digest built during my DND co-op. Fifteen RSS feeds in, then a PDF, email, searchable site and audio issue out.",
         "tags": ["Python", "Flask", "SQLite FTS5", "PDF", "Piper TTS", "SSRF guard"],
         "accent": "software",
     },
@@ -76,7 +76,7 @@ PROJECTS = [
         "file": "bandito-framework.md",
         "title": "Bandito Framework",
         "subtitle": "Modular authorized exploitation lab",
-        "blurb": "A Metasploit-inspired Python framework for structured DVWA and buffer-overflow lab exercises, with dynamic module loading and a shared operator console.",
+        "blurb": "A Python framework I wrote for course labs: Metasploit-style use / set / run for DVWA exercises, plus a guided buffer-overflow workflow.",
         "tags": ["Python", "DVWA", "SQLi", "XSS", "Buffer overflow"],
         "accent": "security",
         "badge": "Authorized labs only",
@@ -86,7 +86,7 @@ PROJECTS = [
         "file": "academic-security-projects.md",
         "title": "Academic Security Projects",
         "subtitle": "NSCC assessments, 2026",
-        "blurb": "Nessus vulnerability assessment, physical security and CPTED, OSINT, Windows auditing and Python anomaly detection, wireless, Android forensics, OWASP Top 10, prompt injection and more.",
+        "blurb": "The bigger assignments from my NSCC cybersecurity diploma: Nessus, physical security, OSINT, Windows auditing, forensics, web security and malware analysis.",
         "tags": ["Nessus", "CPTED", "OSINT", "Forensics", "OWASP", "Auditing"],
         "accent": "security",
         "reports": [
@@ -302,7 +302,7 @@ def build_index() -> None:
     </div>
     <div class="report-library">
       <h2>Public report library</h2>
-      <p>Sanitized public editions of selected academic submissions. Credentials, host identifiers, raw evidence screenshots, code and sensitive operational detail have been removed; raw submissions remain private.</p>
+      <p>Sanitized versions of four academic submissions and the STAGE FRIGHT report. I took out credentials, host identities, screenshots, code and anything that would be a bad idea to hand out. The originals stay private.</p>
       <div class="report-grid">{report_cards}</div>
     </div>
     <p style="color:var(--ink-3);font-size:.9rem;margin-top:1.4rem;">Some repositories are private. Guided code walkthroughs and additional reports are available on request via <a href="mailto:bradsutt@proton.me">email</a>.</p>

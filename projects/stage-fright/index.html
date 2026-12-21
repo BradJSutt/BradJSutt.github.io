@@ -4,7 +4,7 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>STAGE FRIGHT | Brad Sutton</title>
-<meta name="description" content="An end-to-end malware attack chain built, validated and reversed on an isolated lab VM, with zero detections against an active Defender baseline, mapped to MITRE ATT&amp;CK."/>
+<meta name="description" content="My ISEC 2079 capstone: a full simulated malware chain, run on isolated VMs with Defender on, then reversed. Zero detections for my files, with positive controls to prove it."/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
@@ -38,120 +38,121 @@
 <main>
   <div class="wrap">
     <article class="prose">
-      <p><strong>Type:</strong> Academic security project, NSCC ISEC 2079, <em>Evolving Tech and Threats</em> (Assignment 5 capstone; builds on Assignments 3–4)<br />
+      <p><strong>Type:</strong> NSCC ISEC 2079 capstone, <em>Evolving Tech and Threats</em> (builds on Assignments 3 and 4)<br />
 <strong>Date:</strong> 11 December 2026<br />
-<strong>Role:</strong> Author, builder, operator and reporter<br />
+<strong>Role:</strong> I wrote the report, built the lab and ran it<br />
 <strong>Stack:</strong> C# / .NET 6 · Python standard library · SQLite · PowerShell · NSIS · Microsoft Defender · MITRE ATT&amp;CK<br />
-<strong>Classification of full report:</strong> Academic, authorized lab use only<br />
-<strong>Code:</strong> <strong>Not published.</strong> This page is a public discussion of what the project did and what it taught; it deliberately contains no exploit code, payloads or step-by-step build instructions.</p>
+<strong>Full report:</strong> Academic, authorized lab use only<br />
+<strong>Code:</strong> Not published. This page explains what the project did and what I learned from it. It has no exploit code, payloads or build steps.</p>
 <hr />
-<h2 id="purpose">Purpose</h2>
-<p>STAGE FRIGHT was an end-to-end adversary simulation against an isolated Windows 10/11 "content creator" workstation. The objective was to <strong>construct a complete attack chain, prove every stage actually works, and then reverse every change</strong>, mapping each stage to MITRE ATT&amp;CK and turning the results into defensive recommendations.</p>
-<p>Everything ran on <strong>two virtual machines on a host-only network</strong> with no bridged adapter, no public IP and no route to the internet. No real credentials, real user files, real recordings or third-party systems were involved.</p>
+<h2 id="what-this-was">What this was</h2>
+<p>STAGE FRIGHT was my final project for ISEC 2079. The assignment was to build a complete malware attack chain, prove every stage actually works, and then reverse every change. I also mapped the stages to MITRE ATT&amp;CK and wrote defensive recommendations from the results.</p>
+<p>I ran everything on two virtual machines on a host-only network: a Kali box for the operator side and a Windows 10/11 target. No bridged adapter, no public IP, no route to the internet. No real credentials, real user files, recordings or third-party systems were involved.</p>
+<p>The full submission is 37 pages. I've posted a sanitized public release PDF on this page, and the raw report stays private.</p>
 <h2 id="the-scenario">The scenario</h2>
-<p>A creator is sent a trojanized installer for OBS Studio (a popular streaming/recording tool). They run it with administrator rights, which OBS requires anyway. The genuine OBS installs and opens normally. In the background, a simulated implant begins checking in with a command-and-control server on the lab network.</p>
-<p>The simulated adversary then walks through <strong>three impact acts</strong>:</p>
+<p>A content creator gets sent a trojanized installer for OBS Studio. They run it with administrator rights because OBS asks for that anyway. The real OBS installs and opens normally, so nothing looks wrong. In the background, a small program starts checking in with a server I control on the lab network.</p>
+<p>I made a fake streaming site for the takeover part because I wanted something to actually look at and prove the whole process against. Then I walked through three impact acts:</p>
 <ol>
-<li><strong>Confidentiality (quiet collection):</strong> synthetic credential files are identified and extracted by field name rather than bulk copying; synthetic bcrypt hashes are cracked offline, and a stolen key is reused against a simulated streaming platform.</li>
-<li><strong>Integrity (broadcast tampering):</strong> using the stolen key, the account posts to the simulated stream as the victim, after which the key is revoked to lock the legitimate owner out.</li>
-<li><strong>Availability (reversible encryption):</strong> 100 synthetic lab files across six folders are encrypted and a lock screen is shown; a freshly generated key is escrowed so the operation can be reversed.</li>
+<li><strong>Quiet collection.</strong> Synthetic credential files are found and read by field name instead of copying whole folders. The synthetic bcrypt hashes get cracked offline, and one stolen key gets reused against the fake streaming site.</li>
+<li><strong>Broadcast tampering.</strong> Using the stolen key, the account posts to the stream as the victim. Then the key is revoked so the real owner is locked out.</li>
+<li><strong>Reversible encryption.</strong> 100 synthetic lab files across six folders are encrypted and a lock screen goes up. The key is escrowed first so I can put everything back.</li>
 </ol>
-<p>Every effect was designed to be undone, and was undone.</p>
-<h2 id="what-was-built-high-level">What was built (high level)</h2>
+<p>Every effect was designed to be undone, and I undid all of it.</p>
+<h2 id="what-i-built">What I built</h2>
 <table>
 <thead>
 <tr>
 <th>Stage</th>
 <th>What it did</th>
-<th>Safety / engineering detail</th>
+<th>How it was built</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><strong>0 · Delivery</strong></td>
-<td>An NSIS wrapper around the genuine OBS installer: installs real OBS silently, stages the simulator components, then removes the wrapper.</td>
-<td>Unsigned installer; SmartScreen reputation remains a known limitation.</td>
+<td>An NSIS wrapper around the real OBS installer installs OBS silently, drops the other pieces and removes itself.</td>
+<td>The wrapper is unsigned, so SmartScreen still blocks the download. That is a reputation control at the delivery layer and was outside the assignment scope.</td>
 </tr>
 <tr>
 <td><strong>1 · Loader</strong></td>
 <td>Reassembles and decrypts the staged payload in memory.</td>
-<td>Encrypted payload split into 127 small fragments so no complete runnable program sits on disk; AES-256-GCM and encoded strings.</td>
+<td>The encrypted payload is split into 127 small fragments with AES-256-GCM so there is no complete runnable program on disk.</td>
 </tr>
 <tr>
 <td><strong>2 · Implant</strong></td>
-<td>In-memory .NET program with a fixed command surface (14 tasks), beaconing on a jittered ~60 s interval.</td>
-<td>Flat, readable single-file design with a small explicit command switch instead of a plugin system.</td>
+<td>In-memory .NET program with 14 fixed commands and a jittered check-in around every 60 seconds.</td>
+<td>One flat switch statement instead of a plugin system. I wanted the whole command surface readable in one place.</td>
 </tr>
 <tr>
 <td><strong>3 · Persistence</strong></td>
-<td>Three independent footholds in two locations plus a recovery watchdog.</td>
-<td>Self-heals if the primary entry is removed; survives reboot; one-copy guard.</td>
+<td>Three footholds in two locations, plus a watchdog.</td>
+<td>If the primary entry gets deleted, the backup restores it. Survives a reboot.</td>
 </tr>
 <tr>
-<td><strong>4 · Command &amp; control</strong></td>
-<td>Python stdlib HTTPS server + SQLite + operator console.</td>
-<td>Task queue (not a live shell) so every action is a recorded task and result; encrypted exchange bodies; operator console for sessions, tasks, results, exfil and key retrieval.</td>
+<td><strong>4 · Command and control</strong></td>
+<td>Python standard-library HTTPS server with SQLite storage and a CLI console.</td>
+<td>A task queue, not an interactive shell. Every command becomes a recorded task with a stored result. The console handles sessions, tasks, results, exfil and key retrieval.</td>
 </tr>
 <tr>
 <td><strong>5 · Impact</strong></td>
-<td>Synthetic credential harvesting, offline hash cracking, credential reuse, simulated broadcast takeover, reversible encryption and interface lockdown.</td>
-<td>Synthetic fixtures only; 7 interface settings restored and 100/100 files decrypted during reversal.</td>
+<td>Synthetic collection, broadcast takeover, reversible encryption and interface lockdown.</td>
+<td>Synthetic fixtures only. Seven interface settings and 100 encrypted files were restored during cleanup.</td>
 </tr>
 </tbody>
 </table>
-<h2 id="safety-controls-non-negotiable-design-requirements">Safety controls (non-negotiable design requirements)</h2>
+<h2 id="the-safety-rails">The safety rails</h2>
+<p>I put these in before building any of the attack side.</p>
 <ul>
-<li><strong>Lab marker gate:</strong> the implant refuses to act unless a specific marker file exists. Outside the lab it performs no actions, writes no logs and makes no network connections.</li>
-<li><strong>Network allowlist:</strong> refuses to contact any destination that is not loopback or private address space unless an explicit override is set, so the simulator cannot reach the internet by accident.</li>
-<li><strong>Snapshot and teardown:</strong> a clean VM snapshot preceded each run, with a <code>clean-slate.ps1</code> teardown script afterwards.</li>
-<li><strong>No real targets:</strong> synthetic credentials and a fake streaming service; no real browser password stores, DPAPI blobs, LSASS memory, saved Wi-Fi keys, webcam, microphone or screen capture.</li>
-<li><strong>Defender left on:</strong> Microsoft Defender remained enabled during testing and grading.</li>
-<li><strong>Reversibility as a design requirement:</strong> every lab effect could be undone with a single operator command.</li>
+<li><strong>Lab marker gate.</strong> The implant refuses to do anything unless a specific marker file exists at a fixed path. Outside the lab it does nothing, writes no log and makes no connection.</li>
+<li><strong>Network allowlist.</strong> It refuses to contact any destination that is not loopback or private address space unless an explicit override is set. A mistyped URL cannot point it at something real.</li>
+<li><strong>Snapshot and teardown.</strong> Clean VM snapshot before every run, and a <code>clean-slate.ps1</code> script afterwards.</li>
+<li><strong>No real targets.</strong> Synthetic credentials and a fake stream. No real browser password stores, DPAPI blobs, LSASS memory or saved Wi-Fi keys. No webcam, microphone or screen capture.</li>
+<li><strong>Defender stayed on.</strong> Microsoft Defender was enabled during testing and grading.</li>
+<li><strong>Everything reversible.</strong> One operator command undoes each effect.</li>
 </ul>
-<h2 id="defensive-validation-and-results">Defensive validation and results</h2>
-<p>The full report records the outcome of every stage:</p>
+<h2 id="what-actually-ran">What actually ran</h2>
 <table>
 <thead>
 <tr>
 <th>Stage</th>
-<th>Result observed</th>
+<th>What I observed</th>
 <th>Status</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Lab gating</td>
-<td>Refuses to run when the lab marker is absent</td>
+<td>Refuses to run when the lab marker is missing</td>
 <td>Verified</td>
 </tr>
 <tr>
 <td>Payload staging</td>
-<td>127 fragments reassembled and executed in memory</td>
+<td>127 fragments reassembled and ran in memory</td>
 <td>Verified</td>
 </tr>
 <tr>
 <td>C2 registration</td>
-<td>Session established with 60-second interval and +30% jitter</td>
+<td>Session established with a 60-second interval and 30% jitter</td>
 <td>Verified</td>
 </tr>
 <tr>
 <td>Task execution</td>
-<td>14 commands available; all tasks sent returned <code>ok</code></td>
+<td>14 commands available. Every task I sent came back <code>ok</code>.</td>
 <td>Verified</td>
 </tr>
 <tr>
 <td>Collection</td>
-<td>10 synthetic files (1,047 bytes) collected from two directories with named-field extraction</td>
+<td>10 synthetic files, 1,047 bytes, from two directories using named-field extraction</td>
 <td>Verified</td>
 </tr>
 <tr>
 <td>Exfiltration</td>
-<td>4 credential files transferred over the encrypted channel</td>
+<td>4 synthetic credential files sent over the encrypted channel</td>
 <td>Verified</td>
 </tr>
 <tr>
 <td>Cracking</td>
-<td>Synthetic bcrypt hashes recovered with John the Ripper + rockyou</td>
+<td>Synthetic bcrypt hashes recovered with John the Ripper and rockyou</td>
 <td>Verified</td>
 </tr>
 <tr>
@@ -171,7 +172,7 @@
 </tr>
 <tr>
 <td>Encryption</td>
-<td>100 files across six folders encrypted; key escrowed; 7 interface restrictions applied</td>
+<td>100 files across six folders encrypted, key escrowed, 7 interface restrictions applied</td>
 <td>Verified</td>
 </tr>
 <tr>
@@ -181,7 +182,7 @@
 </tr>
 <tr>
 <td>Persistence</td>
-<td>Three footholds created; deleted primary restored from backup within one watchdog cycle</td>
+<td>Primary foothold restored from backup within one watchdog cycle</td>
 <td>Verified</td>
 </tr>
 <tr>
@@ -191,19 +192,20 @@
 </tr>
 <tr>
 <td>Defender baseline</td>
-<td>EICAR control detected twice; <strong>zero detections for lab artifacts</strong></td>
+<td>EICAR control detected twice. Zero detections for my files.</td>
 <td>Verified</td>
 </tr>
 </tbody>
 </table>
-<p><strong>On the Defender result:</strong> an empty detection log is ambiguous on its own: a disabled antivirus produces the same result. Before trusting the zero, I proved Defender was actually running by submitting an EICAR test string and downloading Mimikatz during the demo; Defender flagged both. Only then was the zero-detection result meaningful.</p>
-<h2 id="mitre-attck-coverage">MITRE ATT&amp;CK coverage</h2>
-<p>The report maps implemented and demonstrated techniques across Execution, Persistence, Defense Evasion, Credential Access and Command &amp; Control, including:</p>
+<h3 id="about-that-zero">About that zero</h3>
+<p>An empty Defender log does not prove anything by itself. A disabled antivirus gives you the same empty log. So before I trusted the result, I submitted an EICAR test string and downloaded Mimikatz during the demo. Defender caught both. That is the only reason I'm willing to say zero detections for my files, and even then it only applies to this Defender setup on this VM.</p>
+<h2 id="attck-coverage">ATT&amp;CK coverage</h2>
+<p>The report maps the techniques I implemented and demonstrated across Execution, Persistence, Defense Evasion, Credential Access and Command and Control:</p>
 <ul>
 <li><strong>T1204.002</strong> User Execution: Malicious File</li>
 <li><strong>T1053.005</strong> Scheduled Task/Job: Scheduled Task</li>
 <li><strong>T1547.001</strong> Boot or Logon Autostart: Registry Run Keys</li>
-<li><strong>T1027</strong> Obfuscated Files or Information; <strong>T1027.002</strong> Software Packing (fragmentation)</li>
+<li><strong>T1027</strong> Obfuscated Files or Information and <strong>T1027.002</strong> Software Packing (fragmentation)</li>
 <li><strong>T1562.001</strong> Impair Defenses: Disable or Modify Tools</li>
 <li><strong>T1620</strong> Reflective Code Loading</li>
 <li><strong>T1555</strong> Credentials from Password Stores</li>
@@ -211,102 +213,64 @@
 <li><strong>T1078.001</strong> Valid Accounts: Default Accounts</li>
 <li><strong>T1071.001</strong> Application Layer Protocol: Web Protocols</li>
 </ul>
-<h2 id="defensive-recommendations-the-part-that-matters-most">Defensive recommendations (the part that matters most)</h2>
-<p>The exercise is only useful if it changes what a defender does. Recommendations are grouped by chain stage:</p>
+<h2 id="what-i-would-tell-a-defender">What I would tell a defender</h2>
+<p>An exercise like this only matters if it changes what a defender does. These are the recommendations from the report, grouped by stage.</p>
 <table>
 <thead>
 <tr>
 <th>Stage</th>
 <th>What to look for</th>
-<th>Recommended control</th>
+<th>What to do about it</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><strong>Delivery</strong></td>
-<td>Unsigned installers arriving through chat, video descriptions or direct messages; an installer for software the user already has.</td>
-<td>Verify software ownership and vendor-published hashes; treat unexpected installers as untrusted however legitimate they look.</td>
+<td>Unsigned installers arriving in chat, video descriptions or DMs. An installer for software the user already has.</td>
+<td>Check software ownership and vendor-published hashes. Treat an unexpected installer as untrusted no matter how normal it looks.</td>
 </tr>
 <tr>
 <td><strong>Execution</strong></td>
-<td>AMSI or ETW being patched or disabled; a program writing many small files and then reading them back.</td>
-<td>Alert on attempts to modify defensive interfaces: the attempt itself is a strong signal even if it succeeds.</td>
+<td>AMSI or ETW being patched or disabled. A program writing lots of small files and reading them straight back.</td>
+<td>Alert on attempts to modify defensive interfaces. The attempt itself is a strong signal even if it succeeds.</td>
 </tr>
 <tr>
 <td><strong>Persistence</strong></td>
-<td>Run keys or scheduled tasks pointing at unusual paths; a program restoring itself after deletion.</td>
-<td>Investigate self-restoring behaviour specifically.</td>
+<td>Run keys or scheduled tasks pointing at unusual paths. A program that restores itself after deletion.</td>
+<td>Look specifically for self-restoring behaviour.</td>
 </tr>
 <tr>
-<td><strong>Command &amp; control</strong></td>
-<td>Outbound connections at near-regular intervals to a single host over HTTPS.</td>
-<td>Rate and rhythm analysis catches periodic beacons better than content inspection.</td>
+<td><strong>Command and control</strong></td>
+<td>Outbound connections at near-regular intervals to one host over HTTPS.</td>
+<td>Rhythm and rate analysis catches periodic beacons better than content inspection does.</td>
 </tr>
 <tr>
 <td><strong>Credential access</strong></td>
-<td>Unusual reads of configuration folders; a password reused against a service where it was never set.</td>
-<td>Enable multi-factor authentication everywhere. MFA would have stopped the credential-reuse stage outright.</td>
+<td>Unusual reads of configuration folders. A password reused against a service where it was never set.</td>
+<td>Turn on MFA everywhere. It would have stopped the credential-reuse stage outright.</td>
 </tr>
 <tr>
 <td><strong>Impact</strong></td>
-<td>Interface restrictions appearing without user action; wallpaper changes; note files opening by themselves.</td>
-<td>Baseline these settings; keep tested, offline backups the machine cannot reach; encrypt data at rest.</td>
+<td>Interface restrictions changing with no user action. Wallpaper changes. A note file opening by itself.</td>
+<td>Baseline those settings. Keep tested backups somewhere the machine can't reach, and encrypt data at rest.</td>
 </tr>
 </tbody>
 </table>
-<p>The two cheapest, highest-value controls identified were <strong>MFA everywhere</strong> and <strong>tested offline backups</strong>.</p>
-<h2 id="skill-how-it-was-used-outcome">Skill → how it was used → outcome</h2>
-<table>
-<thead>
-<tr>
-<th>Skill</th>
-<th>How it was used</th>
-<th>Outcome</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Adversary simulation / attack-chain engineering</strong></td>
-<td>Planned and built a six-stage chain (delivery → loader → implant → persistence → C2 → impact) on an isolated Windows lab, with each stage validated live.</td>
-<td>Every required capability demonstrated and recorded in a structured evidence summary.</td>
-</tr>
-<tr>
-<td><strong>Windows internals &amp; defensive-evasion analysis</strong></td>
-<td>Studied and demonstrated in-memory staging, API and event-tracing telemetry, process/AMSI/ETW interactions and Defender behaviour.</td>
-<td>Mapped evasions to ATT&amp;CK and produced concrete detection opportunities for each.</td>
-</tr>
-<tr>
-<td><strong>C2 &amp; protocol design</strong></td>
-<td>Built a small Python HTTPS C2 with SQLite storage, session registry, encrypted tasking, task queue and a CLI console.</td>
-<td>14 supported tasks; all actions recorded and reproducible; remote infrastructure deliberately excluded.</td>
-</tr>
-<tr>
-<td><strong>Cryptography &amp; reversibility</strong></td>
-<td>Used AES-256-GCM for payload protection and lab file encryption, SHA-256 for integrity, bcrypt for synthetic credential hashes, with key escrow for restoration.</td>
-<td>100/100 encrypted files recovered; 7/7 settings restored.</td>
-</tr>
-<tr>
-<td><strong>Safety engineering &amp; ethics</strong></td>
-<td>Designed lab-marker gating, network allowlists, snapshot/teardown and synthetic-only targets before building any offensive capability.</td>
-<td>No real systems, credentials or data were touched; code is not published.</td>
-</tr>
-<tr>
-<td><strong>Technical writing &amp; executive communication</strong></td>
-<td>Wrote a 37-page report with a non-technical executive summary, technical breakdown, design-decision rationale, evidence table, ATT&amp;CK coverage, limitations and defensive recommendations.</td>
-<td>A report that reads as an assessment for both management and technical reviewers.</td>
-</tr>
-</tbody>
-</table>
-<h2 id="honest-limitations">Honest limitations</h2>
+<p>The two cheapest controls on the list are MFA everywhere and tested offline backups. MFA turns a stolen password into a blocked login. Good backups turn an encryption event from a crisis into an annoying afternoon.</p>
+<h2 id="what-i-got-out-of-it">What I got out of it</h2>
+<p>The methods we covered in this course were the most useful part of the term for me. I had used some of these tools before, but building the whole chain end to end, breaking it on purpose, fixing it and then writing it up as something both a manager and a technical reviewer could read was the part that stuck. I also learned to test my own assumptions: the positive controls changed what the zero result meant.</p>
+<h2 id="what-i-left-out">What I left out</h2>
 <ul>
-<li>Windows-specific exercise; the simulator was not built for Linux or macOS targets.</li>
-<li>A keylogger was considered but left out for time; real credential stores, public C2 infrastructure, webcam/mic/screen capture and irreversible effects were deliberately excluded.</li>
-<li>SmartScreen blocks the unsigned installer at download; that reputation-based control was outside the assessed scope.</li>
-<li>The zero-detection result is specific to the tested Defender configuration and timeframe. It is not a claim that current endpoint protection is ineffective.</li>
-<li>The full report and code are kept private to prevent misuse.</li>
+<li>It is Windows-only. The implant, persistence and lock screen all target Windows 10/11. The C2 server and console are portable, but I only exercised them against Windows.</li>
+<li>I wanted a keylogger but ran out of time. It is on the list if the project continues.</li>
+<li>No public C2 infrastructure, no domain, no Cloudflare fronting. The code supports it as a config change, but I deliberately left it out. Putting attack infrastructure on a third-party host made no sense for a lab exercise, and I didn't want malware with self-spreading behaviour outside my own network.</li>
+<li>No real credential stores, no webcam, microphone or screen capture, and no encryption of the real filesystem. The point was proved with synthetic targets that I could safely undo.</li>
+<li>A key part of the grade was reversibility, so anything I could not reliably undo did not get built.</li>
+<li>The zero-detection result is specific to the Defender configuration and timeframe I tested. It is not a claim that endpoint protection doesn't work.</li>
+<li>The code and full report stay private. I don't want to hand out a working attack chain.</li>
 </ul>
 <hr />
-<p><em>Full technical report available to instructors and authorized reviewers on request. Code is not published. This public write-up is a discussion of method, safety design and defensive lessons, not a build guide.</em></p>
+<p><em>There is a sanitized public release PDF on this page. The full report and code are available to instructors and authorized reviewers on request. This write-up is a discussion of method, safety design and defensive lessons, not a build guide.</em></p>
       <a class="back" href="/projects/">← All projects</a>
     </article>
   </div>

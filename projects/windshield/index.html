@@ -4,7 +4,7 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Windshield | Brad Sutton</title>
-<meta name="description" content="A single-screen, phone-reachable dashboard for backups, disks, SMART, security, containers and networking, built after a silent 26-day backup failure."/>
+<meta name="description" content="The dashboard I built after my nightly backups failed silently for 26 days. One page for backups, disks, SMART, security, containers and the network."/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
@@ -38,26 +38,22 @@
 <main>
   <div class="wrap">
     <article class="prose">
-      <p><strong>Type:</strong> Personal infrastructure / observability project<br />
-<strong>Dates:</strong> 18–19 December 2026 (built in one overnight session); maintenance and handoff documentation 21 December 2026<br />
-<strong>Role:</strong> Project owner, requirements, incident knowledge and operator<br />
-<strong>Stack:</strong> Python 3.12 (standard library only) · vanilla JavaScript/HTML · systemd · Docker · Tailscale Serve · ntfy · Ollama (local LLM)<br />
-<strong>Repository:</strong> Private; guided walkthrough and code review available on request</p>
+      <p><strong>Type:</strong> Personal infrastructure and monitoring project<br />
+<strong>Dates:</strong> 18–19 December 2026, with a maintenance and handoff pass on 21 December<br />
+<strong>Role:</strong> Owner, operator, and the person who found the outage<br />
+<strong>Stack:</strong> Python 3.12 (standard library only) · vanilla JavaScript/HTML · systemd · Docker · Tailscale Serve · ntfy · Ollama<br />
+<strong>Repository:</strong> Private. I can walk through the code on request.</p>
 <hr />
-<h2 id="the-problem">The problem</h2>
-<p>Nightly restic backups had been <strong>silently failing for 26 days</strong> (22 November – 16 December 2026). Cron ran every night and appeared healthy, but every run failed with <code>backup-critical.sh: not found</code>. The backup script lived inside an ecryptfs-encrypted home directory that is not mounted when no one is logged in.</p>
-<p>A second failure was hiding behind the first: Docker's <code>-v</code> flag silently creates an empty directory when a bind-mount source is missing. The backup could therefore have reported success while copying nothing at all.</p>
-<p>Windshield was built to answer one question from a phone: <strong>what state is my server in right now, and can I trust it?</strong></p>
+<h2 id="how-this-started">How this started</h2>
+<p>My nightly restic backups had been failing for 26 days before I noticed. From 22 November to 16 December, cron ran every night and logged every command, and every run died with <code>backup-critical.sh: not found</code>. The backup script was sitting inside my ecryptfs-encrypted home directory, which isn't mounted when nobody is logged in. Nothing was watching for a failure, so a month went by.</p>
+<p>There was a second problem underneath it. Docker's <code>-v</code> flag creates an empty directory when a bind-mount source is missing. That means a backup can finish with exit code 0 and copy nothing at all. Fixing the cron job alone would not have caught that.</p>
+<p>Windshield is the dashboard I built after this. It answers one question from my phone: what state is my server in right now, and can I trust that answer?</p>
 <h2 id="what-it-does">What it does</h2>
-<ul>
-<li><strong>Eight severity-coded panels:</strong> Backups, System, Disks, Drive Health (SMART), Security, Containers, Network and Inventory.</li>
-<li><strong>Security panel:</strong> fail2ban jails and banned counts, UFW status and rules, SSH configuration, 24-hour authentication failures and exposed ports.</li>
-<li><strong>Phone-friendly single-page UI:</strong> auto-refreshes every 30 seconds, sticky "vitals" bar, collapsible sections, pure-SVG history sparklines.</li>
-<li><strong>Active alerting:</strong> pushes only state <em>transitions</em> to ntfy, and also detects when the collector itself has stopped writing data.</li>
-<li><strong>Read-only question box:</strong> a local Ollama model answers natural-language questions about the current status JSON.</li>
-<li><strong>Design rule:</strong> <em>never report green on a failed read.</em> Unreadable sources emit <code>unknown</code> with the error, never <code>ok</code>.</li>
-</ul>
-<h2 id="architecture">Architecture</h2>
+<p>It has eight panels: Backups, System, Disks, Drive Health (SMART), Security, Containers, Network and Inventory. The security panel reads fail2ban jails and banned counts, UFW status and rules, SSH config, the last 24 hours of auth failures and exposed ports.</p>
+<p>The page refreshes every 30 seconds. There is a sticky vitals bar at the top, collapsible sections that remember what I left open, and pure-SVG sparklines for load, memory, disk use, backup age and container count. The server info and inventory links are generated from the hostname and <code>/api/nav</code> at runtime, so I can use the same dashboard locally and over Tailscale.</p>
+<p>Alerts go to ntfy only when a state changes, not every minute. The alerter also checks whether the collector has stopped writing. The question box at the bottom sends a small summary of the status JSON to a local Ollama model (<code>qwen2.5:7b-instruct-q4_K_M</code>) on the CPU. It is read-only, and nothing leaves the machine.</p>
+<p>One rule matters more than the rest: never show green when a read failed. If a source can't be read, it shows <code>unknown</code> with the error.</p>
+<h2 id="how-it-fits-together">How it fits together</h2>
 <pre><code>┌──────────────────────────────────────────────┐
 │ root-owned systemd timer (every 60 s)        │
 │ collector.py - no listening socket           │
@@ -73,7 +69,7 @@
 ┌─────────────────────┐      ┌──────────────────────┐
 │ Docker web tier     │      │ alerter.py           │
 │ python:3.12-alpine  │      │ own systemd timer    │
-│ runs as nobody       │      │ transition alerts    │
+│ runs as nobody      │      │ transition alerts    │
 │ app dir read-only   │      │ via ntfy + stale     │
 │ 127.0.0.1:8787      │      │ collector detection  │
 └─────────┬───────────┘      └──────────────────────┘
@@ -81,90 +77,92 @@
           ▼
     phone / desktop browser
 </code></pre>
-<h2 id="skill-how-it-was-used-outcome">Skill → how it was used → outcome</h2>
+<p>The collector runs as root from a systemd timer every minute. It has no listening socket. It gathers seven blocks, writes one JSON document to <code>/var/lib/windshield</code> using a temp file and rename, and appends a compact sample to the history file.</p>
+<p>The web tier runs as <code>nobody</code> inside <code>python:3.12-alpine</code>. The app directory and the data and config mounts are read-only. It listens on <code>127.0.0.1:8787</code>, and Tailscale Serve puts HTTPS in front of it for the tailnet. The alerter is a separate script on its own timer, and its timer is deliberately not <code>Persistent=true</code>. If it were, it would not notice the collector stopping.</p>
+<h2 id="what-i-did">What I did</h2>
 <table>
 <thead>
 <tr>
-<th>Skill</th>
-<th>How it was used</th>
-<th>Outcome</th>
+<th>Part of the job</th>
+<th>What I did</th>
+<th>How it turned out</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>Incident response &amp; root-cause analysis</strong></td>
-<td>Traced the 26-day silent backup failure to an unmounted encrypted home directory. Replaced cron with a systemd service + timer (<code>OnCalendar 03:15</code>, <code>Persistent=true</code>), moved the script to <code>/usr/local/sbin</code>, disabled auto-suspend so timers keep firing, and version-controlled the backup script. Added fail-closed guards that exit non-zero when the encrypted home is not a mount point, when any bind source is missing, or when an encrypted-home source is empty.</td>
-<td>Backups verified end to end (<code>Result=success</code>, exit 0, 0 FATAL lines); the original failure mode is now detectable on the dashboard and actionable through alerts.</td>
+<td><strong>Fixed the backup failure</strong></td>
+<td>Traced the 26-day failure to the unmounted ecryptfs home. Moved the script to <code>/usr/local/sbin</code>, replaced cron with a systemd service and timer (<code>OnCalendar 03:15</code>, <code>Persistent=true</code>), disabled auto-suspend so timers keep firing, and kept the script in git. Added guards that exit non-zero if the home is not a mount point, if any bind source is missing, or if an encrypted-home source is empty.</td>
+<td>Backups run with <code>Result=success</code>, exit 0 and no FATAL lines. The original failure would now show up on the dashboard and trigger an alert.</td>
 </tr>
 <tr>
-<td><strong>Security architecture &amp; least privilege</strong></td>
-<td>Split the system along a hard privilege boundary: a root-only collector with <strong>no listening socket</strong> that writes JSON atomically, and a read-only web tier running as <code>nobody</code> in a minimal container, bound to loopback and exposed only over Tailscale HTTPS. Moved unattended code to <code>/opt/windshield</code> to eliminate the encrypted-home failure class.</td>
-<td>A frontend compromise cannot read SSH logs, SMART devices or fail2ban sockets; the collector cannot serve traffic; no public ports.</td>
+<td><strong>Kept the web side away from root</strong></td>
+<td>Split the system at a hard boundary. The collector has privilege and no socket. The web container has the socket and no privilege, a read-only filesystem and loopback-only binding. Moved unattended code to <code>/opt/windshield</code> so it does not depend on the encrypted home.</td>
+<td>A bad request against the web tier cannot reach SSH logs, SMART devices or the fail2ban socket. Nothing is listening on the public internet.</td>
 </tr>
 <tr>
-<td><strong>Python systems programming &amp; observability</strong></td>
-<td>Built a zero-dependency collector for seven Linux subsystems, preferring machine-readable JSON output where tools provide it and isolating each source so one failure cannot break the rest. Added per-source fault isolation, fail-closed <code>unknown</code> states, and a compact 1,440-sample history buffer.</td>
-<td>All seven blocks run green in about 2 seconds per cycle, producing a ~20 KB status document each minute; at check it monitored 34 containers, 3 disks, SMART on 3 drives and 17 inventory entries.</td>
+<td><strong>Wrote the collector</strong></td>
+<td>Built a zero-dependency collector for system, disks, SMART, backups, security, containers and network. Each block is isolated, so one failing command does not take out the rest. Where a tool has a JSON output I use it; the text parsers are kept small.</td>
+<td>All seven blocks finish in about two seconds. At the last check it was watching 34 containers, 3 disks, SMART on 3 drives and 17 inventory entries. History holds 1,440 samples, about a day at one per minute.</td>
 </tr>
 <tr>
-<td><strong>Automation, alerting &amp; resource guardrails</strong></td>
-<td>Built an independent transition-based ntfy alerter with collector-staleness detection (deliberately not <code>Persistent=true</code> so it can detect the collector stopping). Profiled a single local-LLM query peaking at ~252% CPU and +4.7 GB RAM; added systemd guardrails (<code>Nice=15</code>, <code>MemoryHigh=6G</code>, <code>MemoryMax=8G</code>).</td>
-<td>Both timers active and firing every minute; alerts fire only on transitions or stale data; no repeat spam.</td>
+<td><strong>Added alerting and limits</strong></td>
+<td>Wrote the ntfy alerter so it only fires on transitions and on stale data. After one local-LLM query spiked to about 252% CPU and +4.7 GB of RAM, I profiled it and added <code>Nice=15</code>, <code>MemoryHigh=6G</code> and <code>MemoryMax=8G</code>.</td>
+<td>Both timers are active and run every minute. No repeat spam when a state stays bad.</td>
 </tr>
 <tr>
-<td><strong>Frontend engineering &amp; UX</strong></td>
-<td>Took the dependency-free single-file frontend from blank page to live dashboard: 8 panels, severity states, sticky vitals bar, collapsible sections persisted in <code>localStorage</code>, pure-SVG sparklines, clickable inventory links.</td>
-<td>Shipped a complete single file (~25 KB) served by a Python stdlib <code>ThreadingHTTPServer</code> with structured JSON errors and <code>HEAD</code> support.</td>
+<td><strong>Built the front end</strong></td>
+<td>Wrote the single-file page and the <code>ThreadingHTTPServer</code> routes: <code>/</code>, <code>/index.html</code>, <code>/api/status</code>, <code>/api/history</code>, <code>/api/nav</code>, <code>/api/ask</code>, <code>/healthz</code>. JSON errors do not leak stack traces, and <code>HEAD</code> works.</td>
+<td>One HTML file of about 25 KB, no framework, no build step, no CDN.</td>
 </tr>
 <tr>
-<td><strong>Local LLM integration &amp; latency engineering</strong></td>
-<td>Added a read-only <code>/api/ask</code> endpoint over the secret-free status JSON using a local CPU-hosted Ollama model. Diagnosed a 60-second timeout as token arithmetic, wrote <code>compact_status()</code> to shrink the prompt from ~15 KB (~4,500 tokens) to ~2 KB (~510 tokens) while keeping every problem in full, and re-budgeted timeouts.</td>
-<td>Verified a complete answer in <strong>58.15 seconds</strong> on CPU-only inference; unreachable model now fails fast in ~2 seconds.</td>
+<td><strong>Made the local model usable on CPU</strong></td>
+<td>The first <code>/api/ask</code> call kept hitting the 60-second timeout. I worked out that it was token arithmetic: prompt eval around 0.06 s/token plus generation around 0.26 s/token, against a payload of roughly 4,500 tokens. <code>compact_status()</code> cuts that to about 510 tokens while keeping every problem in full. I also raised the timeout to 120 s, cut <code>max_tokens</code> to 100, added a 2-second TCP probe so an unreachable Ollama fails fast, and set <code>keep_alive=15m</code>.</td>
+<td>A full answer takes about 58 seconds on CPU. An unreachable model fails in about 2 seconds with a clear message.</td>
 </tr>
 <tr>
-<td><strong>Debugging discipline &amp; documentation</strong></td>
-<td>Maintained a README, architecture document and live status log with nine recorded decisions (D1–D9), change history, known issues and operator handoff notes. Recorded each bug and its root cause, not just the fix.</td>
-<td>A new maintainer can resume from the status document in minutes; the project is fully documented and live.</td>
+<td><strong>Wrote it down</strong></td>
+<td>Kept a README, a design document, and a status log with decision records D1–D9, the change history and the open issues. I recorded the red herrings too, like the Ollama runner child process and a local <code>bisect.py</code> that was shadowing the standard library.</td>
+<td>Someone else can pick it up from <code>STATUS.md</code> without reading the whole repo.</td>
 </tr>
 </tbody>
 </table>
-<h2 id="verified-numbers-as-of-21-december-2026">Verified numbers (as of 21 December 2026)</h2>
+<h2 id="the-numbers-checked-21-december-2026">The numbers (checked 21 December 2026)</h2>
 <ul>
-<li>Build window: 18–19 December 2026; maintenance and handoff 21 December 2026.</li>
-<li>23 commits, 22 tracked files, ~2,400 lines of Python, HTML/JS, shell, systemd units and config.</li>
-<li><strong>Zero pip dependencies</strong>, no frontend framework, no build step, no CDN.</li>
-<li>Collection cycle: ~2.0–2.3 seconds across 7 blocks; ~20 KB JSON; atomic write.</li>
-<li>7 telemetry blocks · 8 panels · 34 containers · 3 disks · SMART on 3 drives · 17 inventory entries.</li>
-<li>History: 1,440 samples (~24 hours at one per minute).</li>
-<li>Collector interval 60 s; frontend auto-refresh 30 s; alerter interval 60 s.</li>
-<li>Local-LLM prompt reduced ~87% (~15 KB → ~2 KB); verified answer 58.15 s on CPU.</li>
-<li>Live checks at handoff: container Up, both timers active, <code>/healthz</code> 200, HTTPS 200, backups <code>ok</code>.</li>
+<li>Built on 18–19 December 2026. Maintenance and handoff notes on 21 December.</li>
+<li>23 commits, 22 tracked files, about 2,400 lines across Python, HTML/JS, shell, systemd units and config.</li>
+<li>No pip packages, no frontend framework, no build step, no CDN.</li>
+<li>Collection takes 2.0 to 2.3 seconds for all seven blocks and produces about 20 KB of JSON.</li>
+<li>7 telemetry blocks, 8 panels, 34 containers, 3 disks, SMART on 3 drives, 17 inventory entries.</li>
+<li>1,440 history samples, about 24 hours at one per minute.</li>
+<li>Collector every 60 seconds, page refresh every 30 seconds, alerter every 60 seconds.</li>
+<li>Local-LLM prompt cut by about 87%, from roughly 15 KB to about 2 KB. Longest verified answer on CPU: 58.15 seconds.</li>
+<li>At handoff: container Up, both timers active, <code>/healthz</code> returned 200, HTTPS returned 200, backups <code>ok</code>.</li>
 </ul>
-<h2 id="design-decisions-worth-discussing">Design decisions worth discussing</h2>
+<h2 id="choices-i-would-keep">Choices I would keep</h2>
 <ol>
-<li><strong>Root collector, no socket; unprivileged web tier, read-only.</strong> The component that needs privilege has no network surface; the component with a network surface has no privilege.</li>
-<li><strong>Atomic status writes.</strong> The web tier never reads a partially written JSON document.</li>
-<li><strong><code>unknown</code> is a first-class state.</strong> Treating a failed read as "ok" would recreate the original silent-failure problem.</li>
-<li><strong>The alerter is not persistent.</strong> That is how it notices the collector has stopped.</li>
-<li><strong>The backup guards fail closed.</strong> Missing mount points and empty bind sources abort the backup rather than copying nothing.</li>
-<li><strong>Caddy was parked, not deleted.</strong> The rollback volumes were kept while Tailscale Serve handled HTTPS.</li>
+<li>Root collector with no socket, unprivileged web tier with a read-only filesystem. The part that needs privilege has no network surface, and the part with a network surface has no privilege.</li>
+<li>Atomic writes for <code>status.json</code>, so the web tier never reads half a file.</li>
+<li><code>unknown</code> as its own state. If a failed read showed as <code>ok</code>, I would have rebuilt the same problem I started with.</li>
+<li>The alerter not being persistent, so it can tell when the collector dies.</li>
+<li>Backup guards that fail closed. A missing mount or empty bind source aborts the run.</li>
+<li>Caddy was parked and its rollback volumes kept while Tailscale Serve handles HTTPS.</li>
 </ol>
-<h2 id="limitations-honest">Limitations (honest)</h2>
+<h2 id="what-is-not-finished">What is not finished</h2>
 <ul>
-<li>Solo personal project, run for one operator on one home server; no multi-user support or uptime SLA.</li>
-<li>No committed automated test suite or CI workflow. Development used ad-hoc Node test harnesses plus live-data render checks; those harnesses are not in the repo. Don't claim a test suite.</li>
-<li>The local-LLM feature is read-only question answering over status JSON, not an autonomous agent or alerting system.</li>
-<li>Five other containers still bind-mount paths under the encrypted home; they are documented as a known issue. One (<code>mc-zerotier</code>) was fixed during the 21 December maintenance pass.</li>
-<li>The private repository contains host-specific configuration (LAN addressing, tailnet host name, service inventory). Those details are deliberately excluded from this public write-up.</li>
+<li>This runs for one person on one home server. There is no multi-user support and no uptime promise.</li>
+<li>There is no committed test suite or CI workflow. I used ad-hoc Node test harnesses for the date parsing and container-state logic, plus live-data render checks, but those are not in the repo. I'm not going to call it an automated test suite.</li>
+<li>The question box answers questions about the status JSON. It is not an agent and it does not send alerts.</li>
+<li>Five other containers still bind-mount paths under the encrypted home. I fixed one (<code>mc-zerotier</code>) during the 21 December pass and left the rest documented as a known issue.</li>
+<li>The private repo has host-specific config in it: LAN addresses, the tailnet hostname and my service inventory. None of that is in this write-up, and the screenshot stays private too.</li>
 </ul>
 <h2 id="what-i-would-do-next">What I would do next</h2>
 <ul>
-<li>Commit the ad-hoc test harnesses and add a CI workflow for the collector parsers and frontend state helpers.</li>
-<li>Migrate the remaining five containers off the encrypted home.</li>
-<li>Add a phone-width screenshot for the portfolio (after redacting host-specific data).</li>
+<li>Commit the test harnesses and add a CI workflow for the collector parsers and the frontend state helpers.</li>
+<li>Move the other five containers off the encrypted home.</li>
+<li>Take a phone-width screenshot I can actually publish, with the host details redacted.</li>
 </ul>
 <hr />
-<p><em>Private repository: code walkthrough and demo available on request. Screenshot contains host-specific data and is not published here.</em></p>
+<p><em>Private repository. Happy to walk through the code or give a demo on request. The screenshot has host-specific data, so I haven't posted it.</em></p>
       <a class="back" href="/projects/">← All projects</a>
     </article>
   </div>

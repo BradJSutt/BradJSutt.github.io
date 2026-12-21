@@ -241,12 +241,12 @@ REPORTS = [
                   ["Defender baseline", "EICAR control detected twice; zero detections for lab artefacts.", "Verified"]],
                  [0.19, 0.65, 0.16]),
             ]),
-            ("Design decisions worth discussing", [
+            ("Choices I made and why", [
                 ("bullets", [
                     "<b>Flat, readable implant design:</b> a small explicit command switch instead of a plugin system, so the whole capability surface can be audited in one place.",
                     "<b>Task queue instead of an interactive shell:</b> every action became a recorded task with a stored result, which made evidence capture and cleanup predictable.",
-                    "<b>Safety rails as their own modules:</b> the lab marker and network allowlist live in dedicated files rather than scattered checks.",
-                    "<b>Reversibility as a first-class requirement:</b> encryption keys were escrowed before impact, and restoration was tested as part of the exercise.",
+                    "<b>Safety rails as their own modules:</b> the lab marker and network allowlist live in dedicated files instead of scattered checks.",
+                    "<b>Reversibility as a requirement from the start:</b> encryption keys were escrowed before impact, and restoration was tested as part of the exercise.",
                     "<b>No public infrastructure:</b> keeping C2 on a host-only network protected third parties and kept the exercise reproducible.",
                 ]),
             ]),
@@ -287,14 +287,8 @@ REPORTS = [
                     "The full report and code are kept private to prevent misuse.",
                 ]),
             ]),
-            ("What this project demonstrates", [
-                ("bullets", [
-                    "<b>Adversary simulation and attack-chain engineering:</b> planned and built a six-stage chain, validated every capability live, and mapped it to ATT&amp;CK.",
-                    "<b>Defensive validation:</b> proved the antivirus was active with positive controls before trusting a zero-detection result.",
-                    "<b>C2 and protocol design:</b> built a small HTTPS task-queue server with SQLite storage, session state and an operator console.",
-                    "<b>Safety engineering and ethics:</b> designed lab gating, network allowlists, snapshots and synthetic-only targets before building offensive capability.",
-                    "<b>Technical writing and executive communication:</b> produced a structured report with a non-technical executive summary, evidence table, design rationale, limitations and defensive recommendations.",
-                ]),
+            ("What I took from it", [
+                ("p", "The methods we covered in this course were the most useful part of the term for me. Building the chain end to end, proving each stage actually ran, and then reversing it taught me more than reading about the techniques would have. The other thing I came away with is how much the positive controls mattered. Without EICAR and Mimikatz, a zero on the detection log would have meant nothing."),
             ]),
         ],
     },
@@ -363,13 +357,13 @@ REPORTS = [
                   ["6", "F-01", "Prefer role-based public aliases and brief staff on social-media pretext risk."]],
                  [0.10, 0.12, 0.78]),
             ]),
-            ("Lessons learned", [
+            ("What I took from it", [
                 ("bullets", [
-                    "<b>OSINT is cheap and high-yield.</b> Most of the findings came from public information, not exploitation.",
-                    "<b>Small oversights chain together.</b> A roster plus the email convention plus one leaked credential is enough to build a credible phishing target list.",
-                    "<b>Source control is public.</b> A credential file committed once remains in history even after a later deletion; history must be purged, and secrets must be rotated.",
-                    "<b>Obscurity is not a control.</b> robots.txt and long directory names can point an investigator straight at the asset.",
-                    "<b>Clear reporting matters.</b> Each finding included reproduction steps, evidence, impact and a concrete remediation so a reader could act on it.",
+                    "Most of what I found came from public information, not exploitation. The site's own source, staff social media and git history did more work than any tool.",
+                    "Small things chain together. A staff list, an email convention and one leaked credential were enough to build a believable phishing target list.",
+                    "Deleting a file in a new commit does not remove it from history. The fix is to purge the history and rotate the secret.",
+                    "robots.txt points at the interesting stuff. It does not hide it.",
+                    "Writing the reproduction steps down forced me to be precise about what I actually saw.",
                 ]),
             ]),
             ("Sanitization notes", [
@@ -426,7 +420,7 @@ REPORTS = [
             ("Dynamic analysis findings", [
                 ("bullets", [
                     "<b>Registry changes:</b> Regshot recorded 72 total changes. The program enabled RDP, changed the RDP listening port, and configured Remote Desktop Services to start automatically.",
-                    "<b>Files written:</b> one decoy file, <b>C:\\Windows\\Temp\\checksum.txt</b>, created from a hardcoded base64 string rather than downloaded.",
+                    "<b>Files written:</b> one decoy file, <b>C:\\Windows\\Temp\\checksum.txt</b>, created from a hardcoded base64 string. Nothing was downloaded.",
                     "<b>Process behaviour:</b> Process Monitor showed the sample spawning hidden command-shell processes to apply firewall and service changes.",
                     "<b>Network activity:</b> FakeNet-NG observed no outbound connections or downloads from the sample. Import and capability analysis agreed: no networking capability was present.",
                 ]),
@@ -454,13 +448,8 @@ REPORTS = [
             ("Limitations and omissions", [
                 ("p", "This public edition contains Part 1 only: static and dynamic analysis of the malicious executable. The original report also covered a separate lab on in-memory payload execution; that material is intentionally omitted here. Hashes, raw command lines derived from decompiled code, indicator values and the sample itself are not published. The analysis was performed in a time-boxed academic lab against a course-provided sample and makes no attribution claim."),
             ]),
-            ("What this project demonstrates", [
-                ("bullets", [
-                    "<b>Static analysis workflow:</b> file identification, PE header review, strings, imports, capability detection and decompilation, cross-checked across tools.",
-                    "<b>Dynamic analysis workflow:</b> snapshotted isolated VM, registry and filesystem baselining, process monitoring and simulated network logging.",
-                    "<b>Analytical writing:</b> translated tool output into a clear, structured explanation of what the malware does, why it matters and how defenders can detect it.",
-                    "<b>Evidence discipline:</b> distinguished observed behaviour from absent behaviour, and documented limitations honestly.",
-                ]),
+            ("What I took from it", [
+                ("p", "I went into this expecting to need dnSpy to understand the sample, and the static tools got most of the way there first. Strings, imports and CAPA told me what it was going to do before I ever ran it, though I still ran it because I wanted to watch ProcMon and FakeNet-NG confirm it and dnSpy was a cool new tool to try. The part that stuck with me was how much work the boring details do: the deceptive step labels and the checksum that did not match the file were easy to skim past and told me a lot about what the author wanted me to think."),
             ]),
         ],
     },
@@ -545,13 +534,8 @@ REPORTS = [
                     "7. Rescan after fixes and scan the Kali VM from a separate host to get a real outside view.",
                 ]),
             ]),
-            ("What this project demonstrates", [
-                ("bullets", [
-                    "<b>Vulnerability management:</b> planned and ran uncredentialed and credentialed scans, triaged findings by severity and produced prioritized remediation.",
-                    "<b>Credentialed scanning and validation:</b> verified login and registry access through plugin output rather than assuming the scan worked.",
-                    "<b>Risk communication:</b> translated scan output into an executive-friendly summary and concrete update or configuration actions.",
-                    "<b>Evidence discipline:</b> separated observed scan data from interpretation and documented scanner-placement limitations.",
-                ]),
+            ("What I took from it", [
+                ("p", "The big lesson from this one was how much difference credentialed scanning makes. Network-only scanning made the Windows desktop look like a storage appliance with nothing above Medium. Once Nessus could actually log in, it found a Critical and two High findings straight away. The other lesson was to check the scanner's own assumptions: because Nessus ran on the Kali VM, it treated that host as localhost, so I noted in the report that it still needed a scan from a separate machine. On a real network I would rescan every fix to prove the finding is gone."),
             ]),
         ],
     },
@@ -588,11 +572,11 @@ REPORTS = [
                 ("p", "<b>Communication with the competitor.</b> First contact with Sam Kowalczyk at Tidewater occurred on 15 October at 10:44 ADT by text message. The same day, Sam offered a senior role in exchange for information about the Bluenose bid. On 16 October at 13:18, six minutes after the photo was taken, Jordan texted: \"Got it. Sending tonight. Not over company email.\" That evening the phone shows searches for sending photos privately and for sending large files without an account, followed by a visit to WeTransfer. No WhatsApp data was present in the extraction, so that channel could not be ruled out."),
                 ("p", "<b>Corroborated lunch meeting.</b> On 17 October, texts invited Jordan to lunch at Tidewater's office. A photo captioned \"lunch w/ S.\" was taken at 12:41:52 in downtown Dartmouth. Wi-Fi records in WifiConfigStore.xml show the phone joined Tidewater-Guest at 13:49, corroborated by another photo taken nearby at 13:49:01. Browser history also shows a map search for Tidewater Marine Dartmouth. A later text claiming \"dentist ran late\" contradicts the other independent sources."),
                 ("p", "<b>Offer letter downloaded.</b> On 20 October at 09:33, a PDF offer letter was downloaded from a personal Gmail inbox and saved to the Downloads folder. It offered a senior account manager role, an annual salary and a signing bonus payable on award of the Port of Halifax tender to Tidewater Marine. The PDF metadata and file contents were reviewed as documentary evidence."),
-                ("p", "<b>Searches after the fact.</b> Between 21 and 22 October the phone recorded searches asking whether deleting Android texts is permanent, whether an employer can see photos on a work phone, and how to factory reset a Pixel 7. The extraction dated 23 October still contained all 20 text messages, all four photos and the full browser history, showing the searches happened but no reset or deletion was carried out."),
+                ("p", "<b>Searches after the fact.</b> Between 21 and 22 October the phone recorded searches asking whether deleting Android texts is permanent, whether an employer can see photos on a work phone, and how to factory reset a Pixel 7. The extraction dated 23 October still contained all 20 text messages, all four photos and the full browser history. The searches happened; no reset or deletion did."),
             ]),
             ("Wi-Fi security finding", [
                 ("p", "WifiConfigStore.xml stored every saved network together with its pre-shared key in plaintext (network names and key values redacted here). That included the company network, a home network and open hotspots. The company network used a shared pre-shared key with Protected Management Frames not required."),
-                ("p", "<b>Why it matters:</b> anyone with the phone or this extraction could recover the company Wi-Fi password and join the internal network. The home password would expose a personal network as well."),
+                ("p", "<b>The risk:</b> anyone with the phone or this extraction could recover the company Wi-Fi password and join the internal network. The home password would expose a personal network as well."),
                 ("bullets", [
                     "Rotate the company Wi-Fi pre-shared key immediately.",
                     "Replace the shared key with WPA3-Enterprise / 802.1X (RADIUS) so each user has a revocable credential.",
@@ -627,13 +611,8 @@ REPORTS = [
                     "<b>Cross-checking is essential:</b> every key finding was checked against direct database queries, metadata, file hashes or the original file. One tool is never enough for a defensible conclusion.",
                 ]),
             ]),
-            ("Skills demonstrated", [
-                ("bullets", [
-                    "<b>Digital forensics:</b> evidence integrity verification, database and metadata analysis, timeline reconstruction and source-cited findings.",
-                    "<b>Mobile platform knowledge:</b> Android storage layout, SQLite application databases, EXIF metadata, Wi-Fi configuration and browser history artifacts.",
-                    "<b>Security analysis:</b> identified a real-world Wi-Fi credential exposure in the extraction and recommended WPA3-Enterprise, PMF and MDM controls.",
-                    "<b>Forensic writing:</b> separated what the evidence proves from what it cannot prove, in plain language for management.",
-                ]),
+            ("What I took from it", [
+                ("p", "I came out of this case trusting one tool a lot less. ALEAPP was much faster than doing every query by hand, but it missed the photos entirely, including the whiteboard photo that was the centre of the case, and it showed times in UTC while the report needed Halifax time. Checking its output against the raw databases and EXIF data was the only way to be sure. The Wi-Fi finding also stuck with me. I did not expect the company pre-shared key to be sitting in plaintext in an XML file on a returned phone."),
             ]),
         ],
     },

@@ -4,7 +4,7 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>CyberSec Weekly Digest | Brad Sutton</title>
-<meta name="description" content="A locally hosted pipeline that turns 15 RSS feeds into a PDF issue, email, searchable web reader and narrated audio podcast, with an SSRF guard on every fetch."/>
+<meta name="description" content="A weekly security news digest built during my DND co-op. Fifteen RSS feeds in, then a PDF, email, searchable site and audio issue out."/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
@@ -38,132 +38,81 @@
 <main>
   <div class="wrap">
     <article class="prose">
-      <p><strong>Type:</strong> Software project, built during the DND BIS Networking co-op term<br />
-<strong>Dates:</strong> 2026 (early Summer 2026 onward)<br />
-<strong>Role:</strong> Designer, developer, operator and technical writer<br />
+      <p><strong>Type:</strong> Software project I built during my DND BIS Networking co-op term<br />
+<strong>Dates:</strong> 2026, starting early Summer 2026<br />
+<strong>Role:</strong> Designer, developer, operator and writer<br />
 <strong>Stack:</strong> Python · Flask · SQLite (FTS5) · Jinja2 · RSS · SMTP · reportlab/PDF · Piper TTS + lameenc (MP3) · APScheduler · Docker<br />
-<strong>Repository:</strong> Private (proprietary licence); walkthrough available on request</p>
+<strong>Repository:</strong> Private, proprietary licence. I can walk through it on request.</p>
 <hr />
-<h2 id="overview">Overview</h2>
-<p>CyberSec Weekly Digest is a locally hosted platform that collects cybersecurity and technology news from <strong>15 curated RSS feeds</strong>, reduces and classifies the stories, and publishes them in several forms: a linked editorial PDF, an SMTP email issue, a searchable web reader site, and a narrated audio edition served as a podcast feed.</p>
-<p>I designed and built the project during my Department of National Defence BIS Networking co-op term as a self-directed software deliverable alongside lab networking and security-tool work.</p>
-<p>It runs entirely on local infrastructure. No cloud APIs or API keys are required, and, by design, nothing leaves the machine except the email issue you choose to send.</p>
-<h2 id="what-it-does">What it does</h2>
+<h2 id="what-it-is">What it is</h2>
+<p>I built CyberSec Weekly Digest during my DND co-op as a self-directed software project. It pulls 15 security and tech RSS feeds, merges and sorts the stories, and puts out a weekly issue in several forms: a linked PDF, an email, a searchable web page, and an audio version read by a local neural voice.</p>
+<p>Everything runs on my own machine. There are no cloud APIs and no API keys. The only thing that leaves the box is the email issue you choose to send.</p>
+<h2 id="how-the-pieces-work">How the pieces work</h2>
+<p><strong>Collecting and sorting.</strong> Feeds and article pages are fetched in parallel. The fetcher sends <code>ETag</code> and <code>Last-Modified</code> where the feed supports them, so an unchanged feed costs nothing. When several outlets cover the same story, the dedupe step merges them into one entry with a <code>+N sources</code> badge. Daily template series like SANS Stormcast are kept separate on purpose. Stories get sorted into nine sections: Critical and CVEs, Cyber News, AI and Security, Geopolitics, Blogs, Podcasts, Tools, SANS Corner, and Weird But Useful.</p>
+<p><strong>Only fetching what renders.</strong> Classification happens before any article page is requested, so the long tail never gets downloaded. Page text comes from trafilatura, with readability as the fallback.</p>
+<p><strong>The issue itself.</strong> The PDF is a 1 to 2 page editorial layout with a masthead, lead story, card grids, quick hits, thumbnails and clickable links. The same issue is emailed over SMTP to the list in <code>config.yaml</code> plus anyone who subscribed on the site.</p>
+<p><strong>The web reader.</strong> A Flask site with this week's issue, an archive grouped by year, individual issue pages, full-text search over every stored headline and summary using SQLite FTS5, a stats page, an about page, self-serve subscribe and unsubscribe, PDF downloads, click tracking and a JSON <code>/healthz</code> endpoint. That is 13 routes.</p>
+<p><strong>The audio edition.</strong> A Piper neural voice runs locally on the CPU through onnxruntime. <code>lameenc</code> turns it into MP3 so I don't need ffmpeg. It is served at <code>/audio/&lt;id&gt;.mp3</code> and published as a podcast feed at <code>/feed.xml</code>.</p>
+<p><strong>The SSRF guard.</strong> Every fetched URL is resolved and checked before the request goes out. Loopback, private, link-local and reserved addresses are rejected, and redirects are checked hop by hop. If a feed contains a link pointing at my own network or a cloud metadata address, the fetcher won't follow it.</p>
+<p><strong>Running it.</strong> <code>run.py</code> has commands for <code>fetch</code>, <code>render</code>, <code>audio</code>, <code>email</code>, <code>all</code>, <code>serve</code> and <code>schedule</code>. APScheduler handles the weekly job. There is a Dockerfile with the scheduler as the entrypoint.</p>
+<h2 id="what-i-actually-did">What I actually did</h2>
 <table>
 <thead>
 <tr>
-<th>Area</th>
-<th>Capability</th>
+<th>Part</th>
+<th>What I did</th>
+<th>What came out</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>Aggregation</strong></td>
-<td>Concurrent fetching of 15 feeds and article pages; conditional GET (<code>ETag</code> / <code>Last-Modified</code>) so unchanged feeds cost nothing; feed-health tracking.</td>
+<td><strong>Python structure</strong></td>
+<td>Split the app into fetcher, classifier, clustering/dedupe, summariser, storage, renderer, audio, emailer and web modules. Shared curation and text helpers are used by both the PDF and the site.</td>
+<td>About 1,800 lines of Python. Each stage can be run on its own from the CLI.</td>
 </tr>
 <tr>
-<td><strong>Editorial pipeline</strong></td>
-<td>Cross-source deduplication merges the same story from multiple outlets into one entry with a <code>+N sources</code> badge; classification into nine sections (Critical &amp; CVEs, Cyber News, AI &amp; Security, Geopolitics, Blogs, Podcasts, Tools, SANS Corner, Weird But Useful).</td>
+<td><strong>Data and feeds</strong></td>
+<td>Added concurrent fetching with conditional requests, cross-source dedupe, classification rules and SQLite tables for articles, issues, feeds, clicks and subscribers.</td>
+<td>A repeatable weekly issue from 15 feeds, with history, feed health and click counts.</td>
 </tr>
 <tr>
-<td><strong>Selective summarisation</strong></td>
-<td>Classification happens before any article page is fetched, so the long tail is never downloaded; only content that will render is summarised. Article extraction uses trafilatura with readability as fallback.</td>
+<td><strong>Web side</strong></td>
+<td>Built the Flask site and templates: archive, search, stats, subscriptions, downloads, health endpoint.</td>
+<td>A full reader site. I didn't want the project to be only a PDF generator.</td>
 </tr>
 <tr>
-<td><strong>PDF issue</strong></td>
-<td>An editorial-style, 1–2 page linked PDF with masthead, lead story, card grids, quick hits and thumbnails.</td>
+<td><strong>PDF and audio</strong></td>
+<td>Wrote the editorial PDF layout and added local narration with MP3 encoding and a podcast feed.</td>
+<td>The same issue comes out as PDF, email, web page and audio, all generated locally.</td>
 </tr>
 <tr>
-<td><strong>Email delivery</strong></td>
-<td>Sends the weekly PDF to configured and self-subscribed addresses over SMTP.</td>
+<td><strong>Security and limits</strong></td>
+<td>Added the SSRF guard for all outbound fetches and wrote down the missing web authentication so nobody would deploy it believing it had auth.</td>
+<td>Outbound fetches can't be pointed at my internal network. The deployment limitation is written down instead of hidden.</td>
 </tr>
 <tr>
-<td><strong>Web reader</strong></td>
-<td>Flask site with this week, archive by year, individual issues, full-text search across every stored headline and summary (SQLite FTS5), stats, about, self-serve subscribe/unsubscribe, PDF download, click tracking and a JSON <code>/healthz</code> endpoint.</td>
-</tr>
-<tr>
-<td><strong>Audio edition</strong></td>
-<td>Each issue is narrated locally by a Piper neural voice (CPU via onnxruntime), encoded to MP3 with <code>lameenc</code> (no ffmpeg required), served at <code>/audio/&lt;id&gt;.mp3</code> and published as a podcast RSS feed at <code>/feed.xml</code>.</td>
-</tr>
-<tr>
-<td><strong>Security</strong></td>
-<td>An SSRF guard resolves every fetched URL and rejects loopback, private, link-local and reserved address space; redirects are validated hop by hop.</td>
-</tr>
-<tr>
-<td><strong>Operations</strong></td>
-<td>CLI for <code>fetch</code>, <code>render</code>, <code>audio</code>, <code>email</code>, <code>all</code>, <code>serve</code> and <code>schedule</code>; APScheduler for weekly generation; Dockerfile with a scheduler entrypoint.</td>
+<td><strong>Operations and docs</strong></td>
+<td>CLI commands, scheduler, Docker image, <code>config.yaml.example</code>, README and project guide.</td>
+<td>One config file and one entrypoint to run it, and enough docs for someone else to install it.</td>
 </tr>
 </tbody>
 </table>
-<h2 id="skill-how-it-was-used-outcome">Skill → how it was used → outcome</h2>
-<table>
-<thead>
-<tr>
-<th>Skill</th>
-<th>How it was used</th>
-<th>Outcome</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Python application design</strong></td>
-<td>Structured the codebase into separate fetch, classification, clustering/dedupe, summarisation, storage, rendering, audio, email and web modules, with shared curation and text utilities used by both PDF and web output.</td>
-<td>A roughly 1,800-line, readable multi-module application rather than a single script; separate components can be run independently from the CLI.</td>
-</tr>
-<tr>
-<td><strong>Data ingestion &amp; pipelines</strong></td>
-<td>Built concurrent feed/article fetching with conditional requests, deduplication across sources, classification rules, and SQLite persistence for articles, issues, feeds, clicks and subscribers.</td>
-<td>Repeatable weekly issue generation from 15 feeds with history, feed health and click analytics.</td>
-</tr>
-<tr>
-<td><strong>Full-stack web development</strong></td>
-<td>Built a Flask reader site with Jinja2 templates, responsive CSS, native-HTML article pages, archive, FTS5 search, stats, self-serve subscription, download and health endpoints.</td>
-<td>A complete local editorial site, not just a generated PDF.</td>
-</tr>
-<tr>
-<td><strong>Content generation &amp; media</strong></td>
-<td>Generated the PDF issue and added local neural narration with MP3 encoding and a podcast feed.</td>
-<td>The same issue is available as PDF, email, web page and audio, all generated locally.</td>
-</tr>
-<tr>
-<td><strong>Application security</strong></td>
-<td>Added a dedicated SSRF guard for all outbound fetches, validating resolved addresses and every redirect hop. Documented the missing web authentication and the requirement to keep the UI on an internal network or behind an authenticating proxy.</td>
-<td>Outbound fetches cannot be steered at internal/cloud-metadata addresses by a malicious feed; the deployment limitation is explicit rather than hidden.</td>
-</tr>
-<tr>
-<td><strong>Automation &amp; operations</strong></td>
-<td>CLI subcommands, APScheduler weekly job, Docker image, environment/config separation with <code>config.yaml.example</code>.</td>
-<td>Hands-off recurring operation with a single configurable entry point.</td>
-</tr>
-<tr>
-<td><strong>Technical writing</strong></td>
-<td>Maintained a README with features, quick start, configuration, commands, routes, project structure and limitations, plus a project guide.</td>
-<td>Another developer can install, configure and operate the tool from documentation alone.</td>
-</tr>
-</tbody>
-</table>
-<h2 id="verified-scope-notes">Verified scope notes</h2>
+<h2 id="a-few-things-i-want-to-be-clear-about">A few things I want to be clear about</h2>
 <ul>
-<li><strong>Repository:</strong> private; licence is proprietary ("all rights reserved"). It is <strong>not</strong> an open-source project, and the source is not publicly posted. Describe it as a self-hosted or locally hosted tool.</li>
-<li><strong>Feature basis:</strong> the counts and features above are taken from the committed <code>README.md</code>, <code>config.yaml.example</code> (15 feeds), <code>run.py</code> (7 subcommands), <code>src/storage.py</code> (FTS5 schema), <code>src/fetcher.py</code> / <code>src/summarizer.py</code> (ThreadPoolExecutor, conditional GET, dedupe), <code>src/netguard.py</code>, <code>src/audio.py</code> (Piper + lameenc) and <code>src/web.py</code> (13 routes).</li>
-<li><strong>No CVE alarm centre:</strong> earlier résumé drafts described a CVSS 9.5+ "CVE alarm centre" and audio briefing in older terms. The current repository contains no subscriber alerting service; the fresh resume describes only what the code actually does (classification of Critical &amp; CVE stories and the narrated audio edition).</li>
-<li><strong>Web UI has no built-in authentication.</strong> Keep it on a trusted network or put it behind an authenticating reverse proxy.</li>
+<li>The repo is private and the licence is proprietary. It is not open source, and the source isn't posted publicly.</li>
+<li>An earlier version of my résumé mentioned a "CVE alarm centre" and subscriber alerts. That isn't in the current code. What the code does is classify Critical and CVE stories and produce the narrated audio edition. I took the alarm centre off the résumé.</li>
+<li>The web UI has no built-in login. It is meant for a trusted network or behind a reverse proxy that does the authentication.</li>
+<li>Some old README text says v2 lives in its own directory. It doesn't anymore; the current <code>src/</code> tree is the v2 implementation.</li>
+<li>I built this with AI coding agents working under my direction.</li>
 </ul>
-<h2 id="limitations-honest-notes">Limitations / honest notes</h2>
+<h2 id="what-i-would-change-next">What I would change next</h2>
 <ul>
-<li>Solo personal project built with AI coding-agent assistance under my direction.</li>
-<li>The web UI is not authenticated; it is designed for local/internal use.</li>
-<li>It is a personal tool, not a multi-tenant or high-availability service.</li>
-<li>Some older README wording ("v2 lives in its own directory") does not match the current repository layout; the current <code>src/</code> tree is the v2 implementation.</li>
-</ul>
-<h2 id="what-i-would-do-next">What I would do next</h2>
-<ul>
-<li>Add authenticated access or an explicit reverse-proxy auth guide.</li>
-<li>Add parser and pipeline unit tests with fixture feeds.</li>
-<li>Package a verified container image and schedule it on the home server.</li>
+<li>Add real authentication, or at least a reverse-proxy auth guide.</li>
+<li>Write parser and pipeline tests with saved fixture feeds.</li>
+<li>Get the Docker image tested and scheduled on the home server so I'm not the scheduler.</li>
 </ul>
 <hr />
-<p><em>Private repository: walkthrough available on request.</em></p>
+<p><em>Private repository. Walkthrough available on request.</em></p>
       <a class="back" href="/projects/">← All projects</a>
     </article>
   </div>
